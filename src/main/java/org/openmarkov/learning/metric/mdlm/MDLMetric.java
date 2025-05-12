@@ -85,7 +85,7 @@ import java.util.HashMap;
 		 * and store the node dimension and entropy to avoid repeating the
 		 * calculations */
 		if (change) {
-			nodesDimensions.put(destinationNode.getName(), new Double(newNodeDimension));
+			nodesDimensions.put(destinationNode.getName(), newNodeDimension);
 		}
 		return super.score(edit, change) - (newNodeDimension - lastNodeDimension) * coefficient;
 	}
@@ -114,7 +114,7 @@ import java.util.HashMap;
 		double newNodeDimension = lastNodeDimension / (edit.getVariable1().getNumStates());
 		/*If change is true it's because we have to update the probNet values*/
 		if (change) {
-			nodesDimensions.put(destinationNode.getName(), new Double(newNodeDimension));
+			nodesDimensions.put(destinationNode.getName(),newNodeDimension);
 		}
 
 		return super.score(edit, change) - (newNodeDimension - lastNodeDimension) * coefficient;
@@ -144,7 +144,7 @@ import java.util.HashMap;
 
 		/*If change is true it's because we have to update the probNet values*/
 		if (change) {
-			nodesDimensions.put(initialDestinationNode.getName(), new Double(newNodeDimension));
+			nodesDimensions.put(initialDestinationNode.getName(), newNodeDimension);
 		}
 
 		double result = super.score(edit, change) - (newNodeDimension - lastNodeDimension) * coefficient;
@@ -157,7 +157,7 @@ import java.util.HashMap;
 		 * and store the node dimension and entropy to avoid repeating the
 		 * calculations */
 		if (change) {
-			nodesDimensions.put(initialOriginNode.getName(), new Double(newNodeDimension));
+			nodesDimensions.put(initialOriginNode.getName(), newNodeDimension);
 		}
 
 		result -= ((newNodeDimension - lastNodeDimension) * coefficient);
@@ -201,7 +201,7 @@ import java.util.HashMap;
 		nodeDimension = (numStates - 1) * parentsConfigurations;
 		/* Store the dimension of the node to avoid repeating the calculations */
 		if (change) {
-			nodesDimensions.put(node.getName(), new Double(nodeDimension));
+			nodesDimensions.put(node.getName(), nodeDimension);
 		}
 		return nodeDimension;
 	}
