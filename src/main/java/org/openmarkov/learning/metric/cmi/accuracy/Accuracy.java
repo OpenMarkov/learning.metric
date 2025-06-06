@@ -20,6 +20,8 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import static org.openmarkov.learning.metric.cmi.util.MetricUtils.*;
+
 @MetricType(name = "Accuracy", classConditionedMetric = true)
 public class Accuracy extends Metric {
 
