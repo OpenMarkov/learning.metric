@@ -13,7 +13,7 @@ import org.openmarkov.core.action.RemoveLinkEdit;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.learning.algorithm.scoreAndSearch.metric.annotation.MetricType;
+import org.openmarkov.learning.metric.annotation.MetricType;
 import org.openmarkov.learning.metric.entropy.EntropyMetric;
 
 import java.util.HashMap;

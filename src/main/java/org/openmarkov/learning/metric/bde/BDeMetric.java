@@ -8,8 +8,8 @@
 package org.openmarkov.learning.metric.bde;
 
 import org.openmarkov.core.model.network.potential.TablePotential;
-import org.openmarkov.learning.algorithm.scoreAndSearch.metric.annotation.MetricType;
-import org.openmarkov.learning.algorithm.scoreAndSearch.metric.util.MathUtils;
+import org.openmarkov.learning.metric.annotation.MetricType;
+import org.openmarkov.learning.metric.util.MathUtils;
 import org.openmarkov.learning.metric.bayesian.BayesianMetric;
 
 /**

@@ -7,7 +7,7 @@
 
 package org.openmarkov.learning.metric.k2;
 
-import org.openmarkov.learning.algorithm.scoreAndSearch.metric.annotation.MetricType;
+import org.openmarkov.learning.metric.annotation.MetricType;
 import org.openmarkov.learning.metric.bayesian.BayesianMetric;
 
 /**

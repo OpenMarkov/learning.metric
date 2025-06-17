@@ -8,8 +8,8 @@
 package org.openmarkov.learning.metric.entropy;
 
 import org.openmarkov.core.model.network.potential.TablePotential;
-import org.openmarkov.learning.algorithm.scoreAndSearch.metric.Metric;
-import org.openmarkov.learning.algorithm.scoreAndSearch.metric.annotation.MetricType;
+import org.openmarkov.learning.metric.Metric;
+import org.openmarkov.learning.metric.annotation.MetricType;
 
 /**
  * This class implements the Entropy metric.

@@ -8,6 +8,10 @@
 package org.openmarkov.learning.metric.mdlm;
 
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.openmarkov.core.action.AddLinkEdit;
 import org.openmarkov.core.action.InvertLinkEdit;
 import org.openmarkov.core.action.RemoveLinkEdit;
@@ -22,6 +26,8 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@Disabled("Elvira's Database is not properly implemented yet")
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class MDLMetricTest {
 
 	private final double maxError = 1E-6;
@@ -33,7 +39,7 @@ public class MDLMetricTest {
 	MDLMetric metric;
 	private String dbFilename = "/learnTestDataBase.dbc";
 
-	//@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		//TODO Commented and making CaseDatabase = null until fixing Elvira database parser with antlr4
 		//ElviraDataBaseIO databaseIO = new ElviraDataBaseIO();
@@ -53,18 +59,18 @@ public class MDLMetricTest {
 		metric.init(probNet, database);
 	}
 
-	//@Test
+	@Test
 	public void testScores() {
 		assertEquals(expectedScore, metric.score(), maxError);
 	}
 
-	//@Test
+	@Test
 	public void testScoreLinkAdded() throws NodeNotFoundException {
 		AddLinkEdit edition = new AddLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"), true);
 		assertEquals(expectedScoreLinkAdded, metric.getScore(edition), maxError);
 	}
 
-	//@Test
+	@Test
 	public void testScoreLinkInverted() throws Exception {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"),
 				true);
@@ -75,7 +81,7 @@ public class MDLMetricTest {
 		assertEquals(expectedScoreLinkInverted, metric.getScore(edition), maxError);
 	}
 
-	//@Test
+	@Test
 	public void testScoreLinkRemoved() throws Exception {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("D"), probNet.getVariable("E"),
 				true);

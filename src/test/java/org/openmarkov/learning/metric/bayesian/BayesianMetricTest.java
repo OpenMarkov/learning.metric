@@ -10,6 +10,11 @@ package org.openmarkov.learning.metric.bayesian;
 
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.openmarkov.core.action.AddLinkEdit;
 import org.openmarkov.core.action.InvertLinkEdit;
 import org.openmarkov.core.action.RemoveLinkEdit;
@@ -22,7 +27,8 @@ import org.openmarkov.core.model.network.Variable;
 
 import java.util.ArrayList;
 
-
+@Disabled("Elvira's Database is not properly implemented yet")
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
 public class BayesianMetricTest {
 
 	private final double maxError = 1E-6;
@@ -31,7 +37,7 @@ public class BayesianMetricTest {
 	private double alpha = 0.5;
 	private String dbFilename = "/learnTestDataBase.dbc";
 
-	//@Before
+	@BeforeEach
 	public void setUp() throws Exception {
 		//TODO Commented and making CaseDatabase = null until fixing Elvira database parser with antlr4
 		//ElviraDataBaseIO databaseIO = new ElviraDataBaseIO();
@@ -52,20 +58,20 @@ public class BayesianMetricTest {
 
 	}
 
-	//@Test
+	@Test
 	public void testScores() {
 		double score = metric.getScore();
 		assertEquals(score, -4003.30495017, maxError);
 	}
 
-	//@Test
+	@Test
 	public void testScoreLinkAdded() throws NodeNotFoundException {
 		AddLinkEdit edition = new AddLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"), true);
 		double score = metric.getScore(edition);
 		assertEquals(score, 257.74000879, maxError);
 	}
 
-	//@Test
+	@Test
 	public void testScoreLinkInverted() throws Exception {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"),
 				true);
@@ -77,7 +83,7 @@ public class BayesianMetricTest {
 		assertEquals(score, -0.00626448, maxError);
 	}
 
-	//@Test
+	@Test
 	public void testScoreLinkRemoved() throws Exception {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("D"), probNet.getVariable("E"),
 				true);
