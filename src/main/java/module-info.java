@@ -1,4 +1,4 @@
-module org.openmarkov.learning.metric {
+open module org.openmarkov.learning.metric {
     requires org.openmarkov.core;
     requires org.openmarkov.learning.core;
     requires org.apache.poi.poi;
