@@ -3,6 +3,7 @@ open module org.openmarkov.learning.metric {
     requires org.openmarkov.learning.core;
     requires org.apache.poi.poi;
     requires java.desktop;
+    requires org.jetbrains.annotations;
     
     exports org.openmarkov.learning.metric.aic;
     exports org.openmarkov.learning.metric.bayesian;

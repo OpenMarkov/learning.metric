@@ -17,7 +17,6 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import org.openmarkov.core.action.AddLinkEdit;
 import org.openmarkov.core.action.InvertLinkEdit;
 import org.openmarkov.core.action.RemoveLinkEdit;
-import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
@@ -41,7 +40,7 @@ public class K2MetricTest {
 	private String dbFilename = "/learnTestDataBase.dbc";
 
 	@BeforeEach
-	public void setUp() throws Exception {
+	public void setUp() {
 		//TODO Commented and making CaseDatabase = null until fixing Elvira database parser with antlr4
 		//ElviraDataBaseIO databaseIO = new ElviraDataBaseIO();
 		//CaseDatabase database = databaseIO.load(getClass().getResource(dbFilename).getFile());
@@ -66,7 +65,7 @@ public class K2MetricTest {
 	}
 
 	@Test
-	public void testScoreLinkAdded() throws NodeNotFoundException {
+	public void testScoreLinkAdded() {
 		AddLinkEdit edition = new AddLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"), true);
 		assertEquals(expectedScoreLinkAdded, metric.getScore(edition), maxError);
 	}
