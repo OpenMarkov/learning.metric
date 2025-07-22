@@ -73,7 +73,7 @@ public class MutualInformationMetric extends Metric {
 	}
 
 
-	protected void initCache() {
+	@Override protected void initCache() {
 		this.cache = new Cache();
 		utils = new MetricUtils(probNet, classVariable);
 		cachedNodeScores = new HashMap<String, Double>();
@@ -112,11 +112,11 @@ public class MutualInformationMetric extends Metric {
 		return score(Util.getAbsoluteFreqExtraParent(probNet, caseDatabase, probNet.getNode(edition.getVariable1()),probNet.getNode(edition.getVariable2())));
 	}
 
-	protected double score(AddLinkEdit edition, boolean change) {
+	@Override protected double score(AddLinkEdit edition, boolean change) {
 		return scoreEdit(edition, change);
 	}
 
-	protected double score(RemoveLinkEdit edition, boolean change) {
+	@Override protected double score(RemoveLinkEdit edition, boolean change) {
 		return scoreEdit(edition, change);
 	}
 

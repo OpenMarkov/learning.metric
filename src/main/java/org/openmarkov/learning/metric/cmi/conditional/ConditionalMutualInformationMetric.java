@@ -59,7 +59,7 @@ public class ConditionalMutualInformationMetric extends MutualInformationMetric 
         return cmi;
     }
 
-    protected void initCache() {
+    @Override protected void initCache() {
         this.cache = new Cache();
         utils = new MetricUtils(probNet, classVariable);
         cachedNodeScores = new HashMap<String, Double>();
@@ -91,17 +91,17 @@ public class ConditionalMutualInformationMetric extends MutualInformationMetric 
      * @param change  <code>boolean</code> indicates whether the edition is definitive (UndoableEditHappened called this method) or not.
      * @return <code>double</code> score of the net with the given edition
      */
-    protected double scoreEdit(BaseLinkEdit edition, boolean change) {
+    @Override protected double scoreEdit(BaseLinkEdit edition, boolean change) {
         return ((ConditionalMutualInformationMetric)this).score(buildAbsoluteFreqCrossTab(probNet, caseDatabase,
                 probNet.getNode(edition.getVariable1()), probNet.getNode(edition.getVariable2()), getRootNode()));
     }
 
 
-    protected double score(AddLinkEdit edition, boolean change) {
+    @Override protected double score(AddLinkEdit edition, boolean change) {
         return scoreEdit(edition, change);
     }
 
-    protected double score(RemoveLinkEdit edition, boolean change) {
+    @Override protected double score(RemoveLinkEdit edition, boolean change) {
         return scoreEdit(edition, change);
     }
 

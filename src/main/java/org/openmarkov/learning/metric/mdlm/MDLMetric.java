@@ -71,7 +71,7 @@ import java.util.HashMap;
 	 *               definitive (UndoableEditHappend called this method) or not.
 	 * @return <code>double</code> score of the net with the given edition
 	 */
-	protected double score(AddLinkEdit edit, boolean change) {
+	@Override protected double score(AddLinkEdit edit, boolean change) {
 
 		Node destinationNode = probNet.getNode(edit.getVariable2());
 		double coefficient = Math.log(caseDatabase.getCases().length) / 2;
@@ -102,7 +102,7 @@ import java.util.HashMap;
 	 *               definitive (UndoableEditHappend called this method) or not.
 	 * @return <code>double</code> score of the net with the given edition
 	 */
-	protected double score(RemoveLinkEdit edit, boolean change) {
+	@Override protected double score(RemoveLinkEdit edit, boolean change) {
 
 		Node destinationNode = probNet.getNode(edit.getVariable2());
 		double coefficient = Math.log(caseDatabase.getCases().length) / 2;

@@ -325,12 +325,12 @@ public class Accuracy extends Metric {
         return score(getAbsoluteFrequencies(edition.getProbNet(), caseDatabase, getRootNode(), new ArrayList<>(Arrays.asList(getRootNode().getVariable(), edition.getVariable2())), dataset.getTraining()[0] ));
     }
 
-    protected double score(AddLinkEdit edition, boolean change) {
+    @Override protected double score(AddLinkEdit edition, boolean change) {
         return augmentedNet ? scoreAugmentedNet(new Variable[]{edition.getVariable1(), edition.getVariable2()}):
                             scoreNB(edition.getVariable2(), true);
     }
 
-    protected double score(RemoveLinkEdit edition, boolean change) {
+    @Override protected double score(RemoveLinkEdit edition, boolean change) {
         return augmentedNet ? scoreAugmentedNet(new Variable[]{edition.getVariable1(), edition.getVariable2()}):
                             scoreNB(edition.getVariable2(), false);
     }
