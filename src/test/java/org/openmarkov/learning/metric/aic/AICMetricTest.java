@@ -69,7 +69,7 @@ public class AICMetricTest {
 	}
 
 	@Test
-	public void testScoreLinkInverted() throws Exception {
+	public void testScoreLinkInverted() throws org.openmarkov.core.exception.ConstraintViolationException, org.openmarkov.core.exception.DoEditException {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"),
 				true);
 
@@ -81,7 +81,7 @@ public class AICMetricTest {
 	}
 
 	@Test
-	public void testScoreLinkRemoved() throws Exception {
+	public void testScoreLinkRemoved() throws org.openmarkov.core.exception.ConstraintViolationException, org.openmarkov.core.exception.DoEditException {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("D"), probNet.getVariable("E"),
 				true);
 
