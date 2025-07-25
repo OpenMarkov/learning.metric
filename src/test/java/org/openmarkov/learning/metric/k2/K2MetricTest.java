@@ -71,24 +71,24 @@ public class K2MetricTest {
 	}
 
 	@Test
-	public void testScoreLinkInverted() throws org.openmarkov.core.exception.ConstraintViolationException, org.openmarkov.core.exception.DoEditException {
+	public void testScoreLinkInverted() throws org.openmarkov.core.exception.DoEditException.ConstraintViolated {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"),
 				true);
-
-		probNet.doEdit(auxiliarEdition);
-
-		InvertLinkEdit edition = new InvertLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"), true);
+        
+        auxiliarEdition.doEdit(probNet);
+        
+        InvertLinkEdit edition = new InvertLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"), true);
 		assertEquals(expectedScoreLinkInverted, metric.getScore(edition), maxError);
 	}
 
 	@Test
-	public void testScoreLinkRemoved() throws org.openmarkov.core.exception.ConstraintViolationException, org.openmarkov.core.exception.DoEditException {
+	public void testScoreLinkRemoved() throws org.openmarkov.core.exception.DoEditException.ConstraintViolated {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("D"), probNet.getVariable("E"),
 				true);
-
-		probNet.doEdit(auxiliarEdition);
-
-		RemoveLinkEdit edition = new RemoveLinkEdit(probNet, probNet.getVariable("D"), probNet.getVariable("E"), true);
+        
+        auxiliarEdition.doEdit(probNet);
+        
+        RemoveLinkEdit edition = new RemoveLinkEdit(probNet, probNet.getVariable("D"), probNet.getVariable("E"), true);
 		assertEquals(expectedScoreLinkRemoved, metric.getScore(edition), maxError);
 	}
 }
