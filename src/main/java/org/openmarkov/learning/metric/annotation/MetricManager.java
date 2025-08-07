@@ -9,7 +9,6 @@ package org.openmarkov.learning.metric.annotation;
 
 import org.jetbrains.annotations.NotNull;
 import org.openmarkov.learning.metric.Metric;
-import org.openmarkov.plugin.PluginLoader;
 import org.openmarkov.plugin.PluginSearch;
 
 import java.util.HashMap;
