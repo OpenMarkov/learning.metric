@@ -77,7 +77,7 @@ import java.util.HashMap;
 
 		/* To calculate the dimension, we subtract the last dimension
 		 * of the destination node and sum the new dimension of this node*/
-		lastNodeDimension = nodesDimensions.get(((Node) destinationNode).getName());
+        lastNodeDimension = nodesDimensions.get(destinationNode.getName());
 
 		newNodeDimension = (
 				(
@@ -153,8 +153,8 @@ import java.util.HashMap;
 		double lastNodeDimension;
 		double newNodeDimension;
 		double result;
-
-		lastNodeDimension = nodesDimensions.get(((Node) initialDestinationNode).getName());
+        
+        lastNodeDimension = nodesDimensions.get(initialDestinationNode.getName());
 		newNodeDimension = lastNodeDimension / ((edition.getVariable1()).getNumStates());
 
 		/*If change is true it's because we have to update the probNet values*/
@@ -163,8 +163,8 @@ import java.util.HashMap;
 		}
 
 		result = super.score(edition, change) - (newNodeDimension - lastNodeDimension);
-
-		lastNodeDimension = nodesDimensions.get(((Node) initialOriginNode).getName());
+        
+        lastNodeDimension = nodesDimensions.get(initialOriginNode.getName());
 		newNodeDimension = ((edition.getVariable1().getNumStates()) * lastNodeDimension);
 
 		/*If change is true it's because we have to update the probNet values

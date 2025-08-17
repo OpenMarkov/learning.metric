@@ -79,10 +79,10 @@ public class Accuracy extends Metric {
      */
     private double scoreAugmentedNet(Variable[] v){
         LinkedList<Variable[]> augmentedNet = new LinkedList<>();
-
-        getNonRootNodes().stream().filter(n-> n.getNumParents()>1).collect(Collectors.toList()).forEach(node->{
+        
+        getNonRootNodes().stream().filter(n -> n.getNumParents() > 1).toList().forEach(node -> {
             augmentedNet.add(new Variable[]{node.getVariable(),
-                                            node.getParents().stream().filter(n -> n != getRootNode()).collect(Collectors.toList()).get(0).getVariable()});
+                    node.getParents().stream().filter(n -> n != getRootNode()).toList().get(0).getVariable()});
         });
 
         if(!v[0].getName().equals(getRootNode().getName()) && !v[1].getName().equals(getRootNode().getName())){
@@ -101,7 +101,7 @@ public class Accuracy extends Metric {
         Set<Variable> variables = new HashSet<>();
         variables.add(nodePotential.getVariable(1));
         if(!probNet.getLinks().isEmpty()){
-            variables.addAll(super.probNet.getLinks().stream().map(Link::getNode2).map(Node::getVariable).collect(Collectors.toList()));
+            variables.addAll(super.probNet.getLinks().stream().map(Link::getNode2).map(Node::getVariable).toList());
         }
         return computeNBNetAccuracy(variables);
     }
@@ -167,8 +167,8 @@ public class Accuracy extends Metric {
      */
     public int predictClassValue(int[] row, Collection<Variable> variables){
         double[] probs = getProbRootNode();
-
-        for(String variable : variables.stream().map(Variable::getName).collect(Collectors.toList())){
+        
+        for (String variable : variables.stream().map(Variable::getName).toList()) {
             int index = getIndexVariable(variable);
             for (int it=0; it<KFOLD; it++){
                 for(int j=0; j<freqRootNode.length;j++){
@@ -188,8 +188,8 @@ public class Accuracy extends Metric {
      */
     public int predictClassValueAugmentedNB(int[] row, List<Variable[]> van, int it){
         double[] probs = getProbRootNode();
-
-        for(String variable : getNonRootNodes().stream().map(Node::getVariable).map(Variable::getName).collect(Collectors.toList())){
+        
+        for (String variable : getNonRootNodes().stream().map(Node::getVariable).map(Variable::getName).toList()) {
             int index = getIndexVariable(variable);
             for(int i=0; i<freqRootNode.length;i++){
                 probs[i]*= ((crossTabs.get(variable)[it][row[index]][i]+ alpha)/(freqRootNode[i]+ alpha*getNonRootNodes().size()))
@@ -213,8 +213,8 @@ public class Accuracy extends Metric {
         for(int i=0; i < tail.getNumStates(); i++){
             count+=ct[it][i][row[getIndexVariable(head)]][row[getClassVariableIndex()]];
         }
-
-        return (double) (value+alpha)/(count+alpha*getNonRootNodes().size());
+        
+        return (value + alpha) / (count + alpha * getNonRootNodes().size());
     }
 
 

@@ -7,8 +7,8 @@
 
 package org.openmarkov.learning.metric.annotation;
 
-import org.openmarkov.core.annotation.Limits;
-import org.openmarkov.core.annotation.RequiredConstructors;
+import org.openmarkov.core.annotation.ImplementationRequirements;
+import org.openmarkov.core.annotation.RequiredConstructor;
 import org.openmarkov.learning.metric.Metric;
 
 import java.lang.annotation.ElementType;
@@ -21,10 +21,6 @@ import java.lang.annotation.Target;
  *
  * @author Inigo
  */
-@Limits(classesThatCanBeAnnotated = Metric.class, requiredConstructors = {
-		@RequiredConstructors({}),
-		@RequiredConstructors(double.class)
-})
 @Retention(RetentionPolicy.RUNTIME) @Target(ElementType.TYPE) public @interface MetricType {
 	String name();
 	boolean classConditionedMetric() default false;

@@ -79,17 +79,17 @@ public class MutualInformationMetric extends Metric {
 		cachedNodeScores = new HashMap<String, Double>();
 		cache.flush(probNet);
 		cachedScore = 0;
-
-
-		getNonRootNodes().stream().forEach(node ->{
+        
+        
+        getNonRootNodes().forEach(node -> {
 			BaseLinkEdit edit = new AddLinkEdit(probNet, getRootNode().getVariable(), node.getVariable(), true);
 			cache.cacheScore(edit, this.scoreEdit(edit, false));
 			cachedNodeScores.put(node.getName(), 0.0);
 		});
-
-
-		getNonRootVariables().stream().forEach(tail ->{
-			getNonRootVariables().stream().filter(v->v!=tail).collect(Collectors.toList()).stream().forEach(head ->{
+        
+        
+        getNonRootVariables().forEach(tail -> {
+            getNonRootVariables().stream().filter(v -> v != tail).toList().forEach(head -> {
 				BaseLinkEdit edit = (!probNet.getNode(head).isParent(probNet.getNode(tail)))?
 						new AddLinkEdit(probNet, tail, head, true): new RemoveLinkEdit(probNet, tail, head, true);
 				cache.cacheScore(edit, (scoreEdit(edit, false)));

@@ -13,6 +13,8 @@ import org.openmarkov.core.action.InvertLinkEdit;
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.action.RemoveLinkEdit;
+import org.openmarkov.core.annotation.ImplementationRequirements;
+import org.openmarkov.core.annotation.RequiredConstructor;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
@@ -35,6 +37,10 @@ import java.util.Map;
  * @version 1.1
  * @since OpenMarkov 1.0
  */
+@ImplementationRequirements(requiresOneOfTheseConstructors = {
+        @RequiredConstructor({}),
+        @RequiredConstructor(double.class)
+})
 public abstract class Metric implements PNUndoableEditListener {
     
     // Members
@@ -229,7 +235,7 @@ public abstract class Metric implements PNUndoableEditListener {
             cachedNodeScores.put(initialDestinationNode.getName(), newNodeScore);
         }
         result = newNodeScore - lastNodeScore;
-        lastNodeScore = cachedNodeScores.get(((Node) initialOriginNode).getName());
+        lastNodeScore = cachedNodeScores.get(initialOriginNode.getName());
         absFrequencies = Util
                 .getAbsoluteFreqExtraParent(probNet, caseDatabase, initialOriginNode, initialDestinationNode);
         newNodeScore = scoreNode(initialOriginNode, absFrequencies, false);

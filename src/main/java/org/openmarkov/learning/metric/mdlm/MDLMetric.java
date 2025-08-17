@@ -76,7 +76,7 @@ import java.util.HashMap;
 		Node destinationNode = probNet.getNode(edit.getVariable2());
 		double coefficient = Math.log(caseDatabase.getCases().length) / 2;
 		/* Dimension of the node without adding the link */
-		double lastNodeDimension = nodesDimensions.get(((Node) destinationNode).getName());
+        double lastNodeDimension = nodesDimensions.get(destinationNode.getName());
 		/* To calculate the new dimension, we subtract the last dimension
 		 * of the destination node and sum the new dimension of this node*/
 		double newNodeDimension = (edit.getVariable1().getNumStates() * lastNodeDimension);
@@ -150,7 +150,7 @@ import java.util.HashMap;
 		double result = super.score(edit, change) - (newNodeDimension - lastNodeDimension) * coefficient;
 
 		/* We do the calculations for the final destination node*/
-		lastNodeDimension = nodesDimensions.get(((Node) initialOriginNode).getName());
+        lastNodeDimension = nodesDimensions.get(initialOriginNode.getName());
 		newNodeDimension = ((edit.getVariable1().getNumStates()) * lastNodeDimension);
 
 		/*If change is true it's because we have to update the probNet values
