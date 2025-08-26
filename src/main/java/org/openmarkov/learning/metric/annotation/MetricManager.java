@@ -59,7 +59,7 @@ public class MetricManager {
      *
      * @return a list of metrics.
      */
-    private final @NotNull Stream<Class<Metric>> findAllMetrics() {
+    private static @NotNull Stream<Class<Metric>> findAllMetrics() {
         return PluginSearch.init()
                            .annotatedWith(MetricType.class)
                            .childrenOf(Metric.class)

@@ -27,7 +27,7 @@ import org.openmarkov.learning.metric.util.MathUtils;
 	/**
 	 * Parameter alpha
 	 */
-	protected double alpha = 0.5;
+    protected double alpha;
 	protected double logGammaAlpha = 0;
 
 	// Constructor
@@ -35,17 +35,19 @@ import org.openmarkov.learning.metric.util.MathUtils;
 	/**
 	 * After constructing the metric, we evaluate the given net.
 	 *
-	 * @param alpha <code>double</code> alpha parameter.
+     * @param alpha {@code double} alpha parameter.
 	 */
 	public BayesianMetric(double alpha) {
 		this.alpha = alpha;
 	}
-
-	@Override
-	/**
-	 * Scores potential table
-	 * @return <code>double</code> score
-	 */ public double score(TablePotential tablePotential) {
+    
+    /**
+     * Scores potential table
+     *
+     * @return {@code double} score
+     */
+    @Override
+    public double score(TablePotential tablePotential) {
 		double nodeScore = 0;
 		int numStates = tablePotential.getVariable(0).getNumStates();
 		double[] freq = tablePotential.getValues();

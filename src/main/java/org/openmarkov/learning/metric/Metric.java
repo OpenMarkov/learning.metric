@@ -125,7 +125,7 @@ public abstract class Metric implements PNUndoableEditListener {
      * @return the score of the edit
      */
     protected double score(PNEdit edit) {
-        double newScore = 0;
+        double newScore;
         Class<?> pNEditClass = edit.getClass();
         if (pNEditClass == AddLinkEdit.class) {
             newScore = score((AddLinkEdit) edit, false);
@@ -144,22 +144,20 @@ public abstract class Metric implements PNUndoableEditListener {
      * parameter change is true) we update the entropy and dimension of the
      * destination node and the net.
      *
-     * @param edition <code>AddLinkEdit</code>
-     * @param change  <code>boolean</code> indicates whether the edition is
+     * @param edition {@code AddLinkEdit}
+     * @param change  {@code boolean} indicates whether the edition is
      *                definitive (UndoableEditHappend called this method) or not.
-     * @return <code>double</code> score of the net with the given edition
+     * @return {@code double} score of the net with the given edition
      */
     protected double score(AddLinkEdit edition, boolean change) {
         
         Node destinationNode = probNet.getNode(edition.getVariable2());
         Node originNode = probNet.getNode(edition.getVariable1());
-        double lastNodeScore;
-        double newNodeScore;
         
-        lastNodeScore = cachedNodeScores.get(destinationNode.getName());
+        double lastNodeScore = cachedNodeScores.get(destinationNode.getName());
         TablePotential absFrequencies = Util
                 .getAbsoluteFreqExtraParent(probNet, caseDatabase, destinationNode, originNode);
-        newNodeScore = scoreNode(destinationNode, absFrequencies, false);
+        double newNodeScore = scoreNode(destinationNode, absFrequencies, false);
         
         /*If change is true it's because we have to update the probNet values
          * and store the node dimension and entropy to avoid repeating the
@@ -178,21 +176,19 @@ public abstract class Metric implements PNUndoableEditListener {
      * parameter change is true) we update the entropy and dimension of the
      * destination node and the net.
      *
-     * @param edition <code>AddLinkEdit</code>
-     * @param change  <code>boolean</code> indicates wheter the edition is
+     * @param edition {@code AddLinkEdit}
+     * @param change  {@code boolean} indicates wheter the edition is
      *                definitive (UndoableEditHappend called this method) or not.
-     * @return <code>double</code> score of the net with the given edition
+     * @return {@code double} score of the net with the given edition
      */
     protected double score(RemoveLinkEdit edition, boolean change) {
         Node destinationNode = probNet.getNode(edition.getVariable2());
         Node originNode = probNet.getNode(edition.getVariable1());
-        double lastNodeScore;
-        double newNodeScore;
         
-        lastNodeScore = cachedNodeScores.get(destinationNode.getName());
+        double lastNodeScore = cachedNodeScores.get(destinationNode.getName());
         TablePotential absFrequencies = Util
                 .getAbsoluteFreqRemovingParent(probNet, caseDatabase, destinationNode, originNode);
-        newNodeScore = scoreNode(destinationNode, absFrequencies, false);
+        double newNodeScore = scoreNode(destinationNode, absFrequencies, false);
         
         /*If change is true it's because we have to update the probNet values
          * and store the node dimension and entropy to avoid repeating the
@@ -211,21 +207,18 @@ public abstract class Metric implements PNUndoableEditListener {
      * edit happened (that is, if parameter change is true) we update the
      * entropy and dimension of the destination node and the net.
      *
-     * @param edition <code>AddLinkEdit</code>
-     * @param change  <code>boolean</code> indicates whether the edition is
+     * @param edition {@code AddLinkEdit}
+     * @param change  {@code boolean} indicates whether the edition is
      *                definitive (UndoableEditHappend called this method) or not.
-     * @return <code>double</code> score of the net with the given edition
+     * @return {@code double} score of the net with the given edition
      */
     protected double score(InvertLinkEdit edition, boolean change) {
         Node initialDestinationNode = probNet.getNode(edition.getVariable2());
         Node initialOriginNode = probNet.getNode(edition.getVariable1());
-        double lastNodeScore;
-        double newNodeScore;
-        double result;
-        lastNodeScore = cachedNodeScores.get(initialDestinationNode.getName());
+        double lastNodeScore = cachedNodeScores.get(initialDestinationNode.getName());
         TablePotential absFrequencies = Util
                 .getAbsoluteFreqRemovingParent(probNet, caseDatabase, initialDestinationNode, initialOriginNode);
-        newNodeScore = scoreNode(initialDestinationNode, absFrequencies, false);
+        double newNodeScore = scoreNode(initialDestinationNode, absFrequencies, false);
         /*
          * If change is true it's because we have to update the probNet values
          * and store the node dimension and entropy to avoid repeating the
@@ -234,7 +227,7 @@ public abstract class Metric implements PNUndoableEditListener {
         if (change) {
             cachedNodeScores.put(initialDestinationNode.getName(), newNodeScore);
         }
-        result = newNodeScore - lastNodeScore;
+        double result = newNodeScore - lastNodeScore;
         lastNodeScore = cachedNodeScores.get(initialOriginNode.getName());
         absFrequencies = Util
                 .getAbsoluteFreqExtraParent(probNet, caseDatabase, initialOriginNode, initialDestinationNode);
@@ -254,11 +247,11 @@ public abstract class Metric implements PNUndoableEditListener {
     /**
      * Scores the given node with the new parent given.
      *
-     * @param node           <code>Node</code>
+     * @param node           {@code Node}
      * @param absFrequencies
-     * @param change         <code>boolean</code> indicates whether the edition is
+     * @param change         {@code boolean} indicates whether the edition is
      *                       definitive (UndoableEditHappend called this method) or not.
-     * @return <code>double</code> score of the node with the given parent
+     * @return {@code double} score of the node with the given parent
      */
     protected double scoreNode(Node node, TablePotential absFrequencies, boolean change) {
         double nodeScore = score(absFrequencies);
@@ -273,7 +266,7 @@ public abstract class Metric implements PNUndoableEditListener {
     /**
      * An undoable edit will happen.
      *
-     * @param event <code>UndoableEditEvent</code> that will happen
+     * @param event {@code UndoableEditEvent} that will happen
      */
     @Override public void undoableEditWillHappen(UndoableEditEvent event) {
         if (cache == null) {
@@ -285,7 +278,7 @@ public abstract class Metric implements PNUndoableEditListener {
      * An undoable edit happened. We have to update the copy of the net and
      * score this new net.
      *
-     * @param event <code>UndoableEditEvent</code> that happened
+     * @param event {@code UndoableEditEvent} that happened
      */
     @Override public void undoableEditHappened(UndoableEditEvent event) {
         if (BaseLinkEdit.class.isAssignableFrom(event.getEdit().getClass())) {

@@ -52,7 +52,7 @@ public class Accuracy extends Metric {
 
     @Override
     public double score(TablePotential nodePotential) {
-        double score = 0.0;
+        double score;
         if(!augmentedNet){
             score = scoreNB(nodePotential);
         }else{
@@ -67,8 +67,8 @@ public class Accuracy extends Metric {
             initCache();
             return score(new TablePotential(Arrays.asList( ((BaseLinkEdit) edit).getVariable1(),
                     ((BaseLinkEdit) edit).getVariable2()), PotentialRole.CONDITIONAL_PROBABILITY));
-        }else
-            return super.getScore(edit);
+        }
+        return super.getScore(edit);
     }
 
 
@@ -317,9 +317,9 @@ public class Accuracy extends Metric {
      * Scores the associated network with the link given in the received edition added. We only have to recalculate the score
      * of the destination node.
      *
-     * @param edition <code>BaseLinkEdit</code>
-     * @param change  <code>boolean</code> indicates whether the edition is definitive (UndoableEditHappened called this method) or not.
-     * @return <code>double</code> score of the net with the given edition
+     * @param edition {@code BaseLinkEdit}
+     * @param change  {@code boolean} indicates whether the edition is definitive (UndoableEditHappened called this method) or not.
+     * @return {@code double} score of the net with the given edition
      */
     protected double scoreEdit(BaseLinkEdit edition, boolean change) {
         return score(getAbsoluteFrequencies(edition.getProbNet(), caseDatabase, getRootNode(), new ArrayList<>(Arrays.asList(getRootNode().getVariable(), edition.getVariable2())), dataset.getTraining()[0] ));

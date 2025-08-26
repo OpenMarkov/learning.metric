@@ -29,12 +29,12 @@ public class MathUtils {
 	public static double lnGamma(double x) {
 
 		double p, q, w, z;
-
-		double A[] = { 8.11614167470508450300E-4, -5.95061904284301438324E-4, 7.93650340457716943945E-4,
+        
+        double[] A = {8.11614167470508450300E-4, -5.95061904284301438324E-4, 7.93650340457716943945E-4,
 				-2.77777777730099687205E-3, 8.33333333333331927722E-2 };
-		double B[] = { -1.37825152569120859100E3, -3.88016315134637840924E4, -3.31612992738871184744E5,
+        double[] B = {-1.37825152569120859100E3, -3.88016315134637840924E4, -3.31612992738871184744E5,
 				-1.16237097492762307383E6, -1.72173700820839662146E6, -8.53555664245765465627E5 };
-		double C[] = {
+        double[] C = {
 				/* 1.00000000000000000000E0, */
 				-3.51815701436523470549E2, -1.70642106651881159223E4, -2.20528590553854454839E5,
 				-1.13933444367982507207E6, -2.53252307177582951285E6, -2.01889141433532773231E6 };
@@ -115,10 +115,9 @@ public class MathUtils {
 	 * @param coef the coefficients of the polynomial.
 	 * @param N    the degree of the polynomial.
 	 */
-	static double polevl(double x, double coef[], int N) {
-
-		double ans;
-		ans = coef[0];
+    static double polevl(double x, double[] coef, int N) {
+        
+        double ans = coef[0];
 
 		for (int i = 1; i <= N; i++)
 			ans = ans * x + coef[i];
@@ -151,10 +150,9 @@ public class MathUtils {
 	 * @param coef the coefficients of the polynomial.
 	 * @param N    the degree of the polynomial.
 	 */
-	static double p1evl(double x, double coef[], int N) {
-
-		double ans;
-		ans = x + coef[0];
+    static double p1evl(double x, double[] coef, int N) {
+        
+        double ans = x + coef[0];
 
 		for (int i = 1; i < N; i++)
 			ans = ans * x + coef[i];

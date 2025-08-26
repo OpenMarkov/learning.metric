@@ -21,7 +21,6 @@ import org.openmarkov.learning.metric.cmi.util.MetricUtils;
 
 import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * This class implements the Mutual Information metric
@@ -104,9 +103,9 @@ public class MutualInformationMetric extends Metric {
 	 * Scores the associated network with the link given in the received edition added. We only have to recalculate the score
 	 * of the destination node.
 	 *
-	 * @param edition <code>BaseLinkEdit</code>
-	 * @param change  <code>boolean</code> indicates whether the edition is definitive (UndoableEditHappened called this method) or not.
-	 * @return <code>double</code> score of the net with the given edition
+     * @param edition {@code BaseLinkEdit}
+     * @param change  {@code boolean} indicates whether the edition is definitive (UndoableEditHappened called this method) or not.
+     * @return {@code double} score of the net with the given edition
 	 */
 	protected double scoreEdit(BaseLinkEdit edition, boolean change) {
 		return score(Util.getAbsoluteFreqExtraParent(probNet, caseDatabase, probNet.getNode(edition.getVariable1()),probNet.getNode(edition.getVariable2())));

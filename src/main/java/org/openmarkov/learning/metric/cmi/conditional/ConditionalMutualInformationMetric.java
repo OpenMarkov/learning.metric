@@ -18,7 +18,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
 
 
 @MetricType(name = "ConditionalMutualInformation", classConditionedMetric = true)
@@ -87,9 +86,9 @@ public class ConditionalMutualInformationMetric extends MutualInformationMetric 
      * Scores the associated network with the link given in the received edition added. We only have to recalculate the score
      * of the destination node.
      *
-     * @param edition <code>BaseLinkEdit</code>
-     * @param change  <code>boolean</code> indicates whether the edition is definitive (UndoableEditHappened called this method) or not.
-     * @return <code>double</code> score of the net with the given edition
+     * @param edition {@code BaseLinkEdit}
+     * @param change  {@code boolean} indicates whether the edition is definitive (UndoableEditHappened called this method) or not.
+     * @return {@code double} score of the net with the given edition
      */
     @Override protected double scoreEdit(BaseLinkEdit edition, boolean change) {
         return this.score(buildAbsoluteFreqCrossTab(probNet, caseDatabase,
@@ -104,10 +103,10 @@ public class ConditionalMutualInformationMetric extends MutualInformationMetric 
     @Override protected double score(RemoveLinkEdit edition, boolean change) {
         return scoreEdit(edition, change);
     }
-
-
-    private TablePotential buildAbsoluteFreqCrossTab(ProbNet probNet, CaseDatabase caseDatabase, Node nodeX,
-                                                           Node nodeY, Node root) {
+    
+    
+    private static TablePotential buildAbsoluteFreqCrossTab(ProbNet probNet, CaseDatabase caseDatabase, Node nodeX,
+                                                            Node nodeY, Node root) {
         int parentsConfigurations = 1;
         int numValues = nodeX.getVariable().getNumStates();
         // We miss the first one as it is the node itself, not one of its parents

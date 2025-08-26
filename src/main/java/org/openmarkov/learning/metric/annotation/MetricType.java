@@ -7,10 +7,6 @@
 
 package org.openmarkov.learning.metric.annotation;
 
-import org.openmarkov.core.annotation.ImplementationRequirements;
-import org.openmarkov.core.annotation.RequiredConstructor;
-import org.openmarkov.learning.metric.Metric;
-
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

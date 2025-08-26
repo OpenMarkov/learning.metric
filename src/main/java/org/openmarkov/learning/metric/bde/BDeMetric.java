@@ -28,7 +28,7 @@ import org.openmarkov.learning.metric.bayesian.BayesianMetric;
 	/**
 	 * Construct an instance of BDeMetric
 	 *
-	 * @param alpha <code>double</code> alpha parameter
+     * @param alpha {@code double} alpha parameter
 	 */
 	public BDeMetric(double alpha) {
 		super(alpha);

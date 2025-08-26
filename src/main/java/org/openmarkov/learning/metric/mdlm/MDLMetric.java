@@ -53,7 +53,7 @@ import java.util.HashMap;
 	/**
 	 * Scores the associated network.
 	 *
-	 * @return <code>double</code> score of the net
+     * @return {@code double} score of the net
 	 */
 	public double score() {
 		return super.getScore() - (calculateDimension() / 2) * Math.log(caseDatabase.getCases().length);
@@ -66,10 +66,10 @@ import java.util.HashMap;
 	 * parameter change is true) we update the entropy and dimension of the
 	 * destination node and the net.
 	 *
-	 * @param edit   <code>AddLinkEdit</code>
-	 * @param change <code>boolean</code> indicates whether the edition is
+     * @param edit   {@code AddLinkEdit}
+     * @param change {@code boolean} indicates whether the edition is
 	 *               definitive (UndoableEditHappend called this method) or not.
-	 * @return <code>double</code> score of the net with the given edition
+     * @return {@code double} score of the net with the given edition
 	 */
 	@Override protected double score(AddLinkEdit edit, boolean change) {
 
@@ -97,10 +97,10 @@ import java.util.HashMap;
 	 * parameter change is true) we update the entropy and dimension of the
 	 * destination node and the net.
 	 *
-	 * @param edit   <code>AddLinkEdit</code>
-	 * @param change <code>boolean</code> indicates whether the edition is
+     * @param edit   {@code AddLinkEdit}
+     * @param change {@code boolean} indicates whether the edition is
 	 *               definitive (UndoableEditHappend called this method) or not.
-	 * @return <code>double</code> score of the net with the given edition
+     * @return {@code double} score of the net with the given edition
 	 */
 	@Override protected double score(RemoveLinkEdit edit, boolean change) {
 
@@ -127,10 +127,10 @@ import java.util.HashMap;
 	 * edit happened (that is, if parameter change is true) we update the
 	 * entropies and dimensions of the destinations node and the net.
 	 *
-	 * @param edit   <code>InvertLinkEdit</code>
-	 * @param change <code>boolean</code> indicates wheter the edition is
+     * @param edit   {@code InvertLinkEdit}
+     * @param change {@code boolean} indicates wheter the edition is
 	 *               definitive (UndoableEditHappend called this method) or not.
-	 * @return <code>double</code> score of the net with the given edition
+     * @return {@code double} score of the net with the given edition
 	 */
 	@Override protected double score(InvertLinkEdit edit, boolean change) {
 
@@ -185,20 +185,19 @@ import java.util.HashMap;
 	 * its number of states and the number of possible configurations
 	 * of its parents.
 	 *
-	 * @param node   <code>Node</code> whose dimension we want to calculate.
-	 * @param change <code>boolean</code> indicates wheter the edition is
+     * @param node   {@code Node} whose dimension we want to calculate.
+     * @param change {@code boolean} indicates wheter the edition is
 	 *               definitive (UndoableEditHappend called this method) or not.
 	 * @return double dimension of this node
 	 */
 	protected double nodeDimension(Node node, boolean change) {
 		int numStates = node.getVariable().getNumStates();
 		int parentsConfigurations = 1;
-		double nodeDimension = 0;
-
-		for (Node parent : node.getParents()) {
+        
+        for (Node parent : node.getParents()) {
 			parentsConfigurations *= parent.getVariable().getNumStates();
 		}
-		nodeDimension = (numStates - 1) * parentsConfigurations;
+        double nodeDimension = (numStates - 1) * parentsConfigurations;
 		/* Store the dimension of the node to avoid repeating the calculations */
 		if (change) {
 			nodesDimensions.put(node.getName(), nodeDimension);

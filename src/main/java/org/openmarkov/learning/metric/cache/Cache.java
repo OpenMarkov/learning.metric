@@ -52,8 +52,8 @@ public class Cache {
 		deltaScoreRem = new double[numNodes][numNodes];
 
 		int i = 0;
-		for (Variable var : newNet.getVariables()) {
-			orderedVariables.put(var, i);
+        for (Variable variable : newNet.getVariables()) {
+            orderedVariables.put(variable, i);
 			i++;
 		}
 	}
@@ -87,13 +87,13 @@ public class Cache {
 
 		if (edit.getClass() == AddLinkEdit.class) {
 			return deltaScoreAdd[orderedVariables.get(tail)][orderedVariables.get(head)];
-		} else if (edit.getClass() == RemoveLinkEdit.class) {
-			return deltaScoreRem[orderedVariables.get(tail)][orderedVariables.get(head)];
-		} else {
-			return deltaScoreRem[orderedVariables.get(tail)][orderedVariables.get(head)]
-					+ deltaScoreAdd[orderedVariables.get(head)][orderedVariables.get(tail)];
-		}
-	} // get
+        }
+        if (edit.getClass() == RemoveLinkEdit.class) {
+            return deltaScoreRem[orderedVariables.get(tail)][orderedVariables.get(head)];
+        }
+        return deltaScoreRem[orderedVariables.get(tail)][orderedVariables.get(head)]
+                + deltaScoreAdd[orderedVariables.get(head)][orderedVariables.get(tail)];
+    } // get
 
 	/**
 	 * Returns score for adding a link between tail and head
