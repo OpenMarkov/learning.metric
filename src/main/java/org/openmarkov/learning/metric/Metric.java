@@ -7,12 +7,12 @@
 
 package org.openmarkov.learning.metric;
 
-import org.openmarkov.core.action.AddLinkEdit;
-import org.openmarkov.core.action.BaseLinkEdit;
-import org.openmarkov.core.action.InvertLinkEdit;
-import org.openmarkov.core.action.PNEdit;
-import org.openmarkov.core.action.PNUndoableEditListener;
-import org.openmarkov.core.action.RemoveLinkEdit;
+import org.openmarkov.core.action.base.linkEdits.AddLinkEdit;
+import org.openmarkov.core.action.base.linkEdits.BaseLinkEdit;
+import org.openmarkov.core.action.base.linkEdits.InvertLinkEdit;
+import org.openmarkov.core.action.base.PNEdit;
+import org.openmarkov.core.action.base.PNUndoableEditListener;
+import org.openmarkov.core.action.base.linkEdits.RemoveLinkEdit;
 import org.openmarkov.core.annotation.ImplementationRequirements;
 import org.openmarkov.core.annotation.RequiredConstructor;
 import org.openmarkov.core.io.database.CaseDatabase;
@@ -150,10 +150,8 @@ public abstract class Metric implements PNUndoableEditListener {
      * @return {@code double} score of the net with the given edition
      */
     protected double score(AddLinkEdit edition, boolean change) {
-        
         Node destinationNode = probNet.getNode(edition.getVariable2());
         Node originNode = probNet.getNode(edition.getVariable1());
-        
         double lastNodeScore = cachedNodeScores.get(destinationNode.getName());
         TablePotential absFrequencies = Util
                 .getAbsoluteFreqExtraParent(probNet, caseDatabase, destinationNode, originNode);
@@ -293,43 +291,6 @@ public abstract class Metric implements PNUndoableEditListener {
     }
     
     /**
-     * Method to check whether the link from var1 to var2 is a fixed link.
-     *
-     * @param var1 origin variable
-     * @param var2 destination variable
-     * @return true if the link is fixed, otherwise false.
-     */
-    private boolean isFixedLink(ProbNet probNet, Variable var1, Variable var2) {
-        return (cache.getRemoveScore(probNet, var1, var2) == Double.NEGATIVE_INFINITY);
-    }
-    
-    /**
-     * Fills cache with data
-     */
-    protected void initCache() {
-        this.cache = new Cache();
-        cachedNodeScores = new HashMap<String, Double>();
-        cache.flush(probNet);
-        
-        cachedScore = 0;
-        for (Node node : probNet.getNodes()) {
-            cachedScore += scoreNode(node, Util.getAbsoluteFreqExtraParent(probNet, caseDatabase, node, null), true);
-        }
-        PNEdit edit;
-        for (Variable tail : probNet.getVariables()) {
-            for (Variable head : probNet.getVariables()) {
-                if ((!tail.equals(head)) && (!isFixedLink(probNet, tail, head))) {
-                    if (!probNet.getNode(head).isParent(probNet.getNode(tail)))
-                        edit = new AddLinkEdit(probNet, tail, head, true);
-                    else
-                        edit = new RemoveLinkEdit(probNet, tail, head, true);
-                    cache.cacheScore(edit, score(edit));
-                }
-            }
-        }
-    }
-    
-    /**
      * Method to update the cache after doing an edition to the learnedNet.
      *
      * @param edit
@@ -380,6 +341,44 @@ public abstract class Metric implements PNUndoableEditListener {
                         updatedEdit = new RemoveLinkEdit(probNet, tail, head2, true);
                     }
                     cache.cacheScore(updatedEdit, score(updatedEdit));
+                }
+            }
+        }
+    }
+    
+    /**
+     * Method to check whether the link from var1 to var2 is a fixed link.
+     *
+     * @param var1 origin variable
+     * @param var2 destination variable
+     *
+     * @return true if the link is fixed, otherwise false.
+     */
+    private boolean isFixedLink(ProbNet probNet, Variable var1, Variable var2) {
+        return (cache.getRemoveScore(probNet, var1, var2) == Double.NEGATIVE_INFINITY);
+    }
+    
+    /**
+     * Fills cache with data
+     */
+    protected void initCache() {
+        this.cache = new Cache();
+        cachedNodeScores = new HashMap<String, Double>();
+        cache.flush(probNet);
+        
+        cachedScore = 0;
+        for (Node node : probNet.getNodes()) {
+            cachedScore += scoreNode(node, Util.getAbsoluteFreqExtraParent(probNet, caseDatabase, node, null), true);
+        }
+        PNEdit edit;
+        for (Variable tail : probNet.getVariables()) {
+            for (Variable head : probNet.getVariables()) {
+                if ((!tail.equals(head)) && (!isFixedLink(probNet, tail, head))) {
+                    if (!probNet.getNode(head).isParent(probNet.getNode(tail)))
+                        edit = new AddLinkEdit(probNet, tail, head, true);
+                    else
+                        edit = new RemoveLinkEdit(probNet, tail, head, true);
+                    cache.cacheScore(edit, score(edit));
                 }
             }
         }

@@ -12,9 +12,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
-import org.openmarkov.core.action.AddLinkEdit;
-import org.openmarkov.core.action.InvertLinkEdit;
-import org.openmarkov.core.action.RemoveLinkEdit;
+import org.openmarkov.core.action.base.linkEdits.AddLinkEdit;
+import org.openmarkov.core.action.base.linkEdits.InvertLinkEdit;
+import org.openmarkov.core.action.base.linkEdits.RemoveLinkEdit;
+import org.openmarkov.core.exception.ConstraintViolatedException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
@@ -70,7 +71,7 @@ public class MDLMetricTest {
 	}
 
 	@Test
-	public void testScoreLinkInverted() throws org.openmarkov.core.exception.DoEditException.ConstraintViolated {
+	public void testScoreLinkInverted() throws ConstraintViolatedException {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"),
 				true);
         
@@ -81,7 +82,7 @@ public class MDLMetricTest {
 	}
 
 	@Test
-	public void testScoreLinkRemoved() throws org.openmarkov.core.exception.DoEditException.ConstraintViolated {
+	public void testScoreLinkRemoved() throws ConstraintViolatedException {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("D"), probNet.getVariable("E"),
 				true);
         

@@ -1,10 +1,10 @@
 package org.openmarkov.learning.metric.cmi.accuracy;
 
 
-import org.openmarkov.core.action.AddLinkEdit;
-import org.openmarkov.core.action.BaseLinkEdit;
-import org.openmarkov.core.action.PNEdit;
-import org.openmarkov.core.action.RemoveLinkEdit;
+import org.openmarkov.core.action.base.linkEdits.AddLinkEdit;
+import org.openmarkov.core.action.base.linkEdits.BaseLinkEdit;
+import org.openmarkov.core.action.base.PNEdit;
+import org.openmarkov.core.action.base.linkEdits.RemoveLinkEdit;
 import org.openmarkov.core.model.graph.Link;
 import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;

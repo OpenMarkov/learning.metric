@@ -7,9 +7,9 @@
 
 package org.openmarkov.learning.metric.aic;
 
-import org.openmarkov.core.action.AddLinkEdit;
-import org.openmarkov.core.action.InvertLinkEdit;
-import org.openmarkov.core.action.RemoveLinkEdit;
+import org.openmarkov.core.action.base.linkEdits.AddLinkEdit;
+import org.openmarkov.core.action.base.linkEdits.InvertLinkEdit;
+import org.openmarkov.core.action.base.linkEdits.RemoveLinkEdit;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
