@@ -7,10 +7,11 @@
 
 package org.openmarkov.learning.metric;
 
+import org.openmarkov.core.action.base.PNEdit;
+import org.openmarkov.core.action.base.PNUndoableEditEvent;
 import org.openmarkov.core.action.base.linkEdits.AddLinkEdit;
 import org.openmarkov.core.action.base.linkEdits.BaseLinkEdit;
 import org.openmarkov.core.action.base.linkEdits.InvertLinkEdit;
-import org.openmarkov.core.action.base.PNEdit;
 import org.openmarkov.core.action.base.PNUndoableEditListener;
 import org.openmarkov.core.action.base.linkEdits.RemoveLinkEdit;
 import org.openmarkov.core.annotation.ImplementationRequirements;
@@ -23,7 +24,6 @@ import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.learning.metric.cache.Cache;
 import org.openmarkov.learning.core.util.Util;
 
-import javax.swing.event.UndoableEditEvent;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -85,7 +85,7 @@ public abstract class Metric implements PNUndoableEditListener {
         this.probNet = probNet;
         this.caseDatabase = caseDatabase;
         
-        probNet.getPNESupport().addUndoableEditListener(this);
+        probNet.getPNESupport().addListener(this);
     }
     
     /**
@@ -266,7 +266,7 @@ public abstract class Metric implements PNUndoableEditListener {
      *
      * @param event {@code UndoableEditEvent} that will happen
      */
-    @Override public void undoableEditWillHappen(UndoableEditEvent event) {
+    @Override public void undoableEditWillHappen(PNUndoableEditEvent event) {
         if (cache == null) {
             initCache();
         }
@@ -278,13 +278,13 @@ public abstract class Metric implements PNUndoableEditListener {
      *
      * @param event {@code UndoableEditEvent} that happened
      */
-    @Override public void undoableEditHappened(UndoableEditEvent event) {
+    @Override public void undoableEditHappened(PNUndoableEditEvent event) {
         if (BaseLinkEdit.class.isAssignableFrom(event.getEdit().getClass())) {
             updateCache((BaseLinkEdit) event.getEdit());
         }
     }
     
-    @Override public void undoEditHappened(UndoableEditEvent event) {
+    @Override public void undoEditHappened(PNUndoableEditEvent event) {
         if (BaseLinkEdit.class.isAssignableFrom(event.getEdit().getClass())) {
             updateCache(((BaseLinkEdit) event.getEdit()).getUndoEdit());
         }

@@ -11,7 +11,7 @@ import org.junit.jupiter.api.*;
 import org.openmarkov.core.action.base.linkEdits.AddLinkEdit;
 import org.openmarkov.core.action.base.linkEdits.InvertLinkEdit;
 import org.openmarkov.core.action.base.linkEdits.RemoveLinkEdit;
-import org.openmarkov.core.exception.ConstraintViolatedException;
+import org.openmarkov.core.exception.DoEditException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
@@ -64,11 +64,11 @@ public class BDMetricTest {
 	}
 
 	@Test
-	public void testScoreLinkInverted() throws ConstraintViolatedException {
+    public void testScoreLinkInverted() throws DoEditException {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"),
 				true);
         
-        auxiliarEdition.doEdit(probNet);
+        auxiliarEdition.executeEdit();
         
         InvertLinkEdit edition = new InvertLinkEdit(probNet, probNet.getVariable("E"), probNet.getVariable("D"), true);
 		double score = metric.getScore(edition);
@@ -76,11 +76,11 @@ public class BDMetricTest {
 	}
 
 	@Test
-	public void testScoreLinkRemoved() throws ConstraintViolatedException {
+    public void testScoreLinkRemoved() throws DoEditException {
 		AddLinkEdit auxiliarEdition = new AddLinkEdit(probNet, probNet.getVariable("D"), probNet.getVariable("E"),
 				true);
         
-        auxiliarEdition.doEdit(probNet);
+        auxiliarEdition.executeEdit();
         
         RemoveLinkEdit edition = new RemoveLinkEdit(probNet, probNet.getVariable("D"), probNet.getVariable("E"), true);
 		double score = metric.getScore(edition);
