@@ -266,7 +266,7 @@ public abstract class Metric implements PNUndoableEditListener {
      *
      * @param event {@code UndoableEditEvent} that will happen
      */
-    @Override public void undoableEditWillHappen(PNUndoableEditEvent event) {
+    @Override public void beforeEditHappens(PNUndoableEditEvent event) {
         if (cache == null) {
             initCache();
         }
@@ -278,13 +278,13 @@ public abstract class Metric implements PNUndoableEditListener {
      *
      * @param event {@code UndoableEditEvent} that happened
      */
-    @Override public void undoableEditHappened(PNUndoableEditEvent event) {
+    @Override public void afterEditHappens(PNUndoableEditEvent event) {
         if (BaseLinkEdit.class.isAssignableFrom(event.getEdit().getClass())) {
             updateCache((BaseLinkEdit) event.getEdit());
         }
     }
     
-    @Override public void undoEditHappened(PNUndoableEditEvent event) {
+    @Override public void afterUndoingEdit(PNUndoableEditEvent event) {
         if (BaseLinkEdit.class.isAssignableFrom(event.getEdit().getClass())) {
             updateCache(((BaseLinkEdit) event.getEdit()).getUndoEdit());
         }
