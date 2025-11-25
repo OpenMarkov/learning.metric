@@ -65,8 +65,8 @@ public class Accuracy extends Metric {
     public double getScore(PNEdit edit) {
         if(augmentedNet){
             initCache();
-            return score(new TablePotential(Arrays.asList( ((BaseLinkEdit) edit).getVariable1(),
-                    ((BaseLinkEdit) edit).getVariable2()), PotentialRole.CONDITIONAL_PROBABILITY));
+            return score(new TablePotential(Arrays.asList(((BaseLinkEdit) edit).getVariableFrom(),
+                                                          ((BaseLinkEdit) edit).getVariableTo()), PotentialRole.CONDITIONAL_PROBABILITY));
         }
         return super.getScore(edit);
     }
@@ -322,17 +322,17 @@ public class Accuracy extends Metric {
      * @return {@code double} score of the net with the given edition
      */
     protected double scoreEdit(BaseLinkEdit edition, boolean change) {
-        return score(getAbsoluteFrequencies(edition.getProbNet(), caseDatabase, getRootNode(), new ArrayList<>(Arrays.asList(getRootNode().getVariable(), edition.getVariable2())), dataset.getTraining()[0] ));
+        return score(getAbsoluteFrequencies(edition.getProbNet(), caseDatabase, getRootNode(), new ArrayList<>(Arrays.asList(getRootNode().getVariable(), edition.getVariableTo())), dataset.getTraining()[0]));
     }
 
     @Override protected double score(AddLinkEdit edition, boolean change) {
-        return augmentedNet ? scoreAugmentedNet(new Variable[]{edition.getVariable1(), edition.getVariable2()}):
-                            scoreNB(edition.getVariable2(), true);
+        return augmentedNet ? scoreAugmentedNet(new Variable[]{edition.getVariableFrom(), edition.getVariableTo()}) :
+                scoreNB(edition.getVariableTo(), true);
     }
 
     @Override protected double score(RemoveLinkEdit edition, boolean change) {
-        return augmentedNet ? scoreAugmentedNet(new Variable[]{edition.getVariable1(), edition.getVariable2()}):
-                            scoreNB(edition.getVariable2(), false);
+        return augmentedNet ? scoreAugmentedNet(new Variable[]{edition.getVariableFrom(), edition.getVariableTo()}) :
+                scoreNB(edition.getVariableTo(), false);
     }
 
     protected List<Node> getNonRootNodes(){

@@ -65,8 +65,8 @@ public class Cache {
 	 * @param fValue value to put in cache
 	 */
 	public void cacheScore(PNEdit edit, double fValue) {
-		Variable tail = ((BaseLinkEdit) edit).getVariable1();
-		Variable head = ((BaseLinkEdit) edit).getVariable2();
+        Variable tail = ((BaseLinkEdit) edit).getVariableFrom();
+        Variable head = ((BaseLinkEdit) edit).getVariableTo();
 
 		if (edit.getClass() == AddLinkEdit.class) {
 			deltaScoreAdd[orderedVariables.get(tail)][orderedVariables.get(head)] = fValue;
@@ -82,8 +82,8 @@ public class Cache {
 	 * @return cache value
 	 */
 	public double getScore(PNEdit edit) {
-		Variable tail = ((BaseLinkEdit) edit).getVariable1();
-		Variable head = ((BaseLinkEdit) edit).getVariable2();
+        Variable tail = ((BaseLinkEdit) edit).getVariableFrom();
+        Variable head = ((BaseLinkEdit) edit).getVariableTo();
 
 		if (edit.getClass() == AddLinkEdit.class) {
 			return deltaScoreAdd[orderedVariables.get(tail)][orderedVariables.get(head)];

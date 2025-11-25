@@ -92,7 +92,7 @@ public class ConditionalMutualInformationMetric extends MutualInformationMetric 
      */
     @Override protected double scoreEdit(BaseLinkEdit edition, boolean change) {
         return this.score(buildAbsoluteFreqCrossTab(probNet, caseDatabase,
-                                                    probNet.getNode(edition.getVariable1()), probNet.getNode(edition.getVariable2()), getRootNode()));
+                                                    probNet.getNode(edition.getVariableFrom()), probNet.getNode(edition.getVariableTo()), getRootNode()));
     }
 
 

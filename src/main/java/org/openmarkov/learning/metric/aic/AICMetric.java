@@ -71,7 +71,7 @@ import java.util.HashMap;
      */
     @Override protected double score(AddLinkEdit edition, boolean change) {
         
-        Node destinationNode = probNet.getNode(edition.getVariable2());
+        Node destinationNode = probNet.getNode(edition.getVariableTo());
         /* dimension of the node without adding the link */
         
         /* To calculate the dimension, we subtract the last dimension
@@ -80,7 +80,7 @@ import java.util.HashMap;
         
         double newNodeDimension = (
                 (
-                        edition.getVariable1().
+                        edition.getVariableFrom().
                                getNumStates()
                 ) * lastNodeDimension
         );
@@ -110,7 +110,7 @@ import java.util.HashMap;
      */
     @Override protected double score(RemoveLinkEdit edition, boolean change) {
         
-        Node destinationNode = probNet.getNode(edition.getVariable2());
+        Node destinationNode = probNet.getNode(edition.getVariableTo());
         /* dimension of the node without adding the link */
         
         /* To calculate the dimension, we subtract the last dimension
@@ -119,7 +119,7 @@ import java.util.HashMap;
         double newNodeDimension = lastNodeDimension / (
                 (
                         edition.
-                                getVariable1()
+                                getVariableFrom()
                 ).getNumStates()
         );
         
@@ -146,12 +146,12 @@ import java.util.HashMap;
      */
     @Override protected double score(InvertLinkEdit edition, boolean change) {
         
-        Node initialDestinationNode = probNet.getNode(edition.getVariable2());
-        Node initialOriginNode = probNet.getNode(edition.getVariable1());
+        Node initialDestinationNode = probNet.getNode(edition.getVariableTo());
+        Node initialOriginNode = probNet.getNode(edition.getVariableFrom());
         /* dimension of the node without adding the link */
         
         double lastNodeDimension = nodesDimensions.get(initialDestinationNode.getName());
-        double newNodeDimension = lastNodeDimension / ((edition.getVariable1()).getNumStates());
+        double newNodeDimension = lastNodeDimension / ((edition.getVariableFrom()).getNumStates());
         
         /*If change is true it's because we have to update the probNet values*/
         if (change) {
@@ -161,7 +161,7 @@ import java.util.HashMap;
         double result = super.score(edition, change) - (newNodeDimension - lastNodeDimension);
         
         lastNodeDimension = nodesDimensions.get(initialOriginNode.getName());
-        newNodeDimension = ((edition.getVariable1().getNumStates()) * lastNodeDimension);
+        newNodeDimension = ((edition.getVariableFrom().getNumStates()) * lastNodeDimension);
         
         /*If change is true it's because we have to update the probNet values
          * and store the node dimension and entropy to avoid repeating the

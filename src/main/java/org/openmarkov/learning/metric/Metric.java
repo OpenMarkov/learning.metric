@@ -14,8 +14,8 @@ import org.openmarkov.core.action.base.linkEdits.BaseLinkEdit;
 import org.openmarkov.core.action.base.linkEdits.InvertLinkEdit;
 import org.openmarkov.core.action.base.PNUndoableEditListener;
 import org.openmarkov.core.action.base.linkEdits.RemoveLinkEdit;
-import org.openmarkov.core.annotation.ImplementationRequirements;
-import org.openmarkov.core.annotation.RequiredConstructor;
+import org.openmarkov.core.developmentStaticAnalysis.requirements.ImplementationRequirements;
+import org.openmarkov.core.developmentStaticAnalysis.requirements.RequiredConstructor;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
@@ -150,8 +150,8 @@ public abstract class Metric implements PNUndoableEditListener {
      * @return {@code double} score of the net with the given edition
      */
     protected double score(AddLinkEdit edition, boolean change) {
-        Node destinationNode = probNet.getNode(edition.getVariable2());
-        Node originNode = probNet.getNode(edition.getVariable1());
+        Node destinationNode = probNet.getNode(edition.getVariableTo());
+        Node originNode = probNet.getNode(edition.getVariableFrom());
         double lastNodeScore = cachedNodeScores.get(destinationNode.getName());
         TablePotential absFrequencies = Util
                 .getAbsoluteFreqExtraParent(probNet, caseDatabase, destinationNode, originNode);
@@ -180,8 +180,8 @@ public abstract class Metric implements PNUndoableEditListener {
      * @return {@code double} score of the net with the given edition
      */
     protected double score(RemoveLinkEdit edition, boolean change) {
-        Node destinationNode = probNet.getNode(edition.getVariable2());
-        Node originNode = probNet.getNode(edition.getVariable1());
+        Node destinationNode = probNet.getNode(edition.getVariableTo());
+        Node originNode = probNet.getNode(edition.getVariableFrom());
         
         double lastNodeScore = cachedNodeScores.get(destinationNode.getName());
         TablePotential absFrequencies = Util
@@ -211,8 +211,8 @@ public abstract class Metric implements PNUndoableEditListener {
      * @return {@code double} score of the net with the given edition
      */
     protected double score(InvertLinkEdit edition, boolean change) {
-        Node initialDestinationNode = probNet.getNode(edition.getVariable2());
-        Node initialOriginNode = probNet.getNode(edition.getVariable1());
+        Node initialDestinationNode = probNet.getNode(edition.getVariableTo());
+        Node initialOriginNode = probNet.getNode(edition.getVariableFrom());
         double lastNodeScore = cachedNodeScores.get(initialDestinationNode.getName());
         TablePotential absFrequencies = Util
                 .getAbsoluteFreqRemovingParent(probNet, caseDatabase, initialDestinationNode, initialOriginNode);
@@ -311,7 +311,7 @@ public abstract class Metric implements PNUndoableEditListener {
         }
         PNEdit updatedEdit;
         /* Obtain the destination node of the given edition */
-        Variable head = edit.getVariable2();
+        Variable head = edit.getVariableTo();
         /*
          * Score all the links that have as destination the destination node of
          * the bestEdition
@@ -332,7 +332,7 @@ public abstract class Metric implements PNUndoableEditListener {
          * cache of both origin and destination node of the original links
          */
         if (edit.getClass() == InvertLinkEdit.class) {
-            Variable head2 = edit.getVariable1();
+            Variable head2 = edit.getVariableFrom();
             for (Variable tail : probNet.getVariables()) {
                 if ((!tail.equals(head2)) && (!isFixedLink(probNet, tail, head2))) {
                     if (!probNet.getNode(head2).isParent(probNet.getNode(tail))) {

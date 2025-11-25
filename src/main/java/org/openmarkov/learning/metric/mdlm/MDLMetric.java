@@ -72,14 +72,14 @@ import java.util.HashMap;
      * @return {@code double} score of the net with the given edition
 	 */
 	@Override protected double score(AddLinkEdit edit, boolean change) {
-
-		Node destinationNode = probNet.getNode(edit.getVariable2());
+        
+        Node destinationNode = probNet.getNode(edit.getVariableTo());
 		double coefficient = Math.log(caseDatabase.getCases().length) / 2;
 		/* Dimension of the node without adding the link */
         double lastNodeDimension = nodesDimensions.get(destinationNode.getName());
 		/* To calculate the new dimension, we subtract the last dimension
 		 * of the destination node and sum the new dimension of this node*/
-		double newNodeDimension = (edit.getVariable1().getNumStates() * lastNodeDimension);
+        double newNodeDimension = (edit.getVariableFrom().getNumStates() * lastNodeDimension);
 
 		/*If change is true it's because we have to update the probNet values
 		 * and store the node dimension and entropy to avoid repeating the
@@ -103,15 +103,15 @@ import java.util.HashMap;
      * @return {@code double} score of the net with the given edition
 	 */
 	@Override protected double score(RemoveLinkEdit edit, boolean change) {
-
-		Node destinationNode = probNet.getNode(edit.getVariable2());
+        
+        Node destinationNode = probNet.getNode(edit.getVariableTo());
 		double coefficient = Math.log(caseDatabase.getCases().length) / 2;
 
 		/* dimension of the node without adding the link */
 		double lastNodeDimension = nodesDimensions.get(destinationNode.getName());
 		/* To calculate the dimension, we subtract the last dimension
 		 * of the destination node and sum the new dimension of this node*/
-		double newNodeDimension = lastNodeDimension / (edit.getVariable1().getNumStates());
+        double newNodeDimension = lastNodeDimension / (edit.getVariableFrom().getNumStates());
 		/*If change is true it's because we have to update the probNet values*/
 		if (change) {
 			nodesDimensions.put(destinationNode.getName(),newNodeDimension);
@@ -133,14 +133,14 @@ import java.util.HashMap;
      * @return {@code double} score of the net with the given edition
 	 */
 	@Override protected double score(InvertLinkEdit edit, boolean change) {
-
-		Node initialDestinationNode = probNet.getNode(edit.getVariable2());
-		Node initialOriginNode = probNet.getNode(edit.getVariable1());
+        
+        Node initialDestinationNode = probNet.getNode(edit.getVariableTo());
+        Node initialOriginNode = probNet.getNode(edit.getVariableFrom());
 		double coefficient = Math.log(caseDatabase.getCases().length) / 2;
 
 		/* dimension of the node without adding the link */
 		double lastNodeDimension = nodesDimensions.get(initialDestinationNode.getName());
-		double newNodeDimension = lastNodeDimension / edit.getVariable1().getNumStates();
+        double newNodeDimension = lastNodeDimension / edit.getVariableFrom().getNumStates();
 
 		/*If change is true it's because we have to update the probNet values*/
 		if (change) {
@@ -151,7 +151,7 @@ import java.util.HashMap;
 
 		/* We do the calculations for the final destination node*/
         lastNodeDimension = nodesDimensions.get(initialOriginNode.getName());
-		newNodeDimension = ((edit.getVariable1().getNumStates()) * lastNodeDimension);
+        newNodeDimension = ((edit.getVariableFrom().getNumStates()) * lastNodeDimension);
 
 		/*If change is true it's because we have to update the probNet values
 		 * and store the node dimension and entropy to avoid repeating the

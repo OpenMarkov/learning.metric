@@ -108,7 +108,7 @@ public class MutualInformationMetric extends Metric {
      * @return {@code double} score of the net with the given edition
 	 */
 	protected double scoreEdit(BaseLinkEdit edition, boolean change) {
-		return score(Util.getAbsoluteFreqExtraParent(probNet, caseDatabase, probNet.getNode(edition.getVariable1()),probNet.getNode(edition.getVariable2())));
+        return score(Util.getAbsoluteFreqExtraParent(probNet, caseDatabase, probNet.getNode(edition.getVariableFrom()), probNet.getNode(edition.getVariableTo())));
 	}
 
 	@Override protected double score(AddLinkEdit edition, boolean change) {
