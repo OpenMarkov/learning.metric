@@ -41,7 +41,7 @@ public class MetricUtils {
 
     public static double sumArray(double[] freq, int b, int e, int rate){
         double result = 0;
-        for(;b<e; ){
+        while (b < e) {
             result+= freq[b];
             b+=rate;
         }

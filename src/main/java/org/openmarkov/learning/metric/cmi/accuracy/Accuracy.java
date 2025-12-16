@@ -296,7 +296,7 @@ public class Accuracy extends Metric {
             for(int i=0; i<fstStates;i++){
                 double[][] tmp = new double[sndStates][rootStates];
                 for(int j=0; j<sndStates; j++){
-                    tmp[j]=Arrays.copyOfRange(potential.getValues(), i*sndStates*rootStates+j*rootStates, i*sndStates*rootStates+(j+1)*rootStates);
+                    tmp[j] = Arrays.copyOfRange(potential.getValues(), (i * sndStates + j) * rootStates, (i * sndStates + j + 1) * rootStates);
                 }
                crossTab[it][i] = tmp;
             }

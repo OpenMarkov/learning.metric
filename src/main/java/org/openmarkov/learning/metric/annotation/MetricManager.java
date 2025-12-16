@@ -42,7 +42,7 @@ public class MetricManager {
      * @return a learning algorithm.
      */
     public final Class<? extends Metric> getMetricByName(String name) {
-        return metrics.get(name) != null ? metrics.get(name) : classConditionedMetrics.get(name);
+        return (metrics.get(name) != null ? metrics : classConditionedMetrics).get(name);
     }
     
     /**
