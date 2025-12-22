@@ -101,14 +101,18 @@ public class Accuracy extends Metric {
         Set<Variable> variables = new HashSet<>();
         variables.add(nodePotential.getVariable(1));
         if(!probNet.getLinks().isEmpty()){
-            variables.addAll(super.probNet.getLinks().stream().map(Link::getNode2).map(Node::getVariable).toList());
+            variables.addAll(super.probNet.getLinks().stream().map(Link::getTo).map(Node::getVariable).toList());
         }
         return computeNBNetAccuracy(variables);
     }
 
     private double scoreNB(Variable variable, boolean addLink){
         Set<Variable> variables = !probNet.getLinks().isEmpty()?
-                super.probNet.getLinks().stream().map(Link::getNode2).map(Node::getVariable).collect(Collectors.toSet()) : new HashSet<>();
+                super.probNet.getLinks()
+                             .stream()
+                             .map(Link::getTo)
+                             .map(Node::getVariable)
+                             .collect(Collectors.toSet()) : new HashSet<>();
         if(addLink){
             variables.add(variable);
         }else{
