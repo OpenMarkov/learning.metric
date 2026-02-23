@@ -7,12 +7,12 @@
 
 package org.openmarkov.learning.metric;
 
+import org.jetbrains.annotations.UnknownNullability;
 import org.openmarkov.core.action.base.PNEdit;
-import org.openmarkov.core.action.base.PNUndoableEditEvent;
 import org.openmarkov.core.action.base.linkEdits.AddLinkEdit;
 import org.openmarkov.core.action.base.linkEdits.BaseLinkEdit;
 import org.openmarkov.core.action.base.linkEdits.InvertLinkEdit;
-import org.openmarkov.core.action.base.PNUndoableEditListener;
+import org.openmarkov.core.action.base.PNEditListener;
 import org.openmarkov.core.action.base.linkEdits.RemoveLinkEdit;
 import org.openmarkov.core.developmentStaticAnalysis.requirements.ImplementationRequirements;
 import org.openmarkov.core.developmentStaticAnalysis.requirements.RequiredConstructor;
@@ -41,7 +41,7 @@ import java.util.Map;
         @RequiredConstructor({}),
         @RequiredConstructor(double.class)
 })
-public abstract class Metric implements PNUndoableEditListener {
+public abstract class Metric implements PNEditListener {
     
     // Members
     
@@ -264,9 +264,9 @@ public abstract class Metric implements PNUndoableEditListener {
     /**
      * An undoable edit will happen.
      *
-     * @param event {@code UndoableEditEvent} that will happen
+     * @param edit {@code UndoableEditEvent} that will happen
      */
-    @Override public void beforeEditHappens(PNUndoableEditEvent event) {
+    @Override public void beforeEditExecutes(PNEdit edit) {
         if (cache == null) {
             initCache();
         }
@@ -276,17 +276,17 @@ public abstract class Metric implements PNUndoableEditListener {
      * An undoable edit happened. We have to update the copy of the net and
      * score this new net.
      *
-     * @param event {@code UndoableEditEvent} that happened
+     * @param edit {@code UndoableEditEvent} that happened
      */
-    @Override public void afterEditHappens(PNUndoableEditEvent event) {
-        if (BaseLinkEdit.class.isAssignableFrom(event.getEdit().getClass())) {
-            updateCache((BaseLinkEdit) event.getEdit());
+    @Override public void afterEditExecutes(@UnknownNullability PNEdit edit) {
+        if (BaseLinkEdit.class.isAssignableFrom(edit.getClass())) {
+            updateCache((BaseLinkEdit) edit);
         }
     }
     
-    @Override public void afterUndoingEdit(PNUndoableEditEvent event) {
-        if (BaseLinkEdit.class.isAssignableFrom(event.getEdit().getClass())) {
-            updateCache(((BaseLinkEdit) event.getEdit()).getUndoEdit());
+    @Override public void afterUndoingEdit(PNEdit edit) {
+        if (BaseLinkEdit.class.isAssignableFrom(edit.getClass())) {
+            updateCache(((BaseLinkEdit) edit).getUndoEdit());
         }
     }
     
