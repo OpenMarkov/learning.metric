@@ -44,6 +44,11 @@ public class Cache {
 
 	protected int numNodes;
 
+	/**
+	 * Resets the cache for a new network, allocating score matrices for all variables.
+	 *
+	 * @param newNet the new probabilistic network
+	 */
 	public void flush(ProbNet newNet) {
 		this.numNodes = newNet.getNumNodes();
 
@@ -97,8 +102,9 @@ public class Cache {
 
 	/**
 	 * Returns score for adding a link between tail and head
-	 * @param tail
-	 * @param head
+	 * @param learnedNet the learned network (unused, for API consistency)
+	 * @param tail       the origin variable
+	 * @param head       the destination variable
 	 * @return the score for adding the link
 	 */
 	public double getAddScore(ProbNet learnedNet, Variable tail, Variable head) {
@@ -108,8 +114,9 @@ public class Cache {
 	/**
 	 * Returns score for removing a link between tail and head
 	 *
-	 * @param tail
-	 * @param head
+	 * @param learnedNet the learned network (unused, for API consistency)
+	 * @param tail       the origin variable
+	 * @param head       the destination variable
 	 * @return the score for removing the link
 	 */
 	public double getRemoveScore(ProbNet learnedNet, Variable tail, Variable head) {

@@ -6,6 +6,9 @@ import java.util.Arrays;
 import java.util.Random;
 import java.util.stream.IntStream;
 
+/**
+ * Splits a case database into k-fold training and test sets for cross-validation.
+ */
 public class Dataset {
 
 
@@ -17,6 +20,12 @@ public class Dataset {
     private int numOfSamples;
 
 
+    /**
+     * Constructs a Dataset by splitting the case database into k folds.
+     *
+     * @param cdb            the case database to split
+     * @param sampleFraction the number of folds (k)
+     */
     public Dataset(CaseDatabase cdb, int sampleFraction){
         cases=cdb.getCases();
         numOfSamples = sampleFraction;
@@ -53,6 +62,11 @@ public class Dataset {
         return test;
     }
 
+    /**
+     * Returns whether this dataset has no usable data.
+     *
+     * @return true if cases, test, or training data is null or empty
+     */
     public boolean isEmpty(){
         return  this.cases==null ||this.test==null || this.training==null
                 ||this.cases.length==0 || this.test.length==0 || this.training.length ==0;

@@ -14,31 +14,65 @@ import java.util.stream.Collectors;
 
 
 
+/**
+ * Utility class for class-conditioned metrics, providing access to root/non-root nodes
+ * and helper methods for frequency computations and array operations.
+ */
 public class MetricUtils {
 
     private ProbNet probNet;
     private String classVariable;
 
+    /**
+     * Constructs a MetricUtils for the given network and class variable name.
+     *
+     * @param probNet the probabilistic network
+     * @param name    the name of the class variable
+     */
     public MetricUtils(ProbNet probNet, String name){
         this.probNet=probNet;
         this.classVariable=name;
 
     }
 
+    /**
+     * Returns all variables except the class variable.
+     *
+     * @return list of non-root (non-class) variables
+     */
     public List<Variable> getNonRootVariables(){
         return getNonRootNodes().stream().map(Node::getVariable).collect(Collectors.toList());
     }
 
+    /**
+     * Returns all nodes except the class variable node.
+     *
+     * @return list of non-root (non-class) nodes
+     */
     public List<Node> getNonRootNodes(){
         return probNet.getNodes().stream()
                 .filter(n-> !n.getName().equalsIgnoreCase(classVariable))
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Returns the node corresponding to the class variable.
+     *
+     * @return the root (class) node
+     */
     public Node getRootNode(){
         return probNet.getNodes().stream().filter(n-> n.getName().equalsIgnoreCase(classVariable)).findFirst().get();
     }
 
+    /**
+     * Sums elements of an array from index {@code b} to {@code e} (exclusive), stepping by {@code rate}.
+     *
+     * @param freq the array of values
+     * @param b    the starting index (inclusive)
+     * @param e    the ending index (exclusive)
+     * @param rate the step size between indices
+     * @return the sum of selected elements
+     */
     public static double sumArray(double[] freq, int b, int e, int rate){
         double result = 0;
         while (b < e) {
@@ -49,6 +83,12 @@ public class MetricUtils {
     }
 
 
+    /**
+     * Returns the index of the maximum value in the given array.
+     *
+     * @param probs the array of values
+     * @return the index of the maximum value
+     */
     public static int getIndexOfMaxValue(double[] probs){
         int hProbClass=0;
         double max=0.0;
@@ -64,6 +104,16 @@ public class MetricUtils {
     }
 
 
+    /**
+     * Calculates absolute frequencies for a node and its parent variables using the given case subset.
+     *
+     * @param probNet      the probabilistic network
+     * @param caseDatabase the full case database (used for variable index lookup)
+     * @param node         the node whose frequencies to compute
+     * @param variables    the node variable followed by parent variables
+     * @param cases        the subset of cases to use for computing frequencies
+     * @return a {@code TablePotential} with the absolute frequencies
+     */
     public static TablePotential getAbsoluteFrequencies(ProbNet probNet, CaseDatabase caseDatabase, Node node,
                                                  List<Variable> variables, int[][] cases) {
         int parentsConfigurations = 1;
@@ -100,6 +150,17 @@ public class MetricUtils {
         return absoluteFreqPotential;
     }
 
+    /**
+     * Builds a three-way cross-tabulation of absolute frequencies for nodes X, Y, and root (class).
+     *
+     * @param probNet      the probabilistic network
+     * @param caseDatabase the full case database (used for variable index lookup)
+     * @param nodeX        the first feature node
+     * @param nodeY        the second feature node
+     * @param root         the class (root) node
+     * @param cases        the subset of cases to use
+     * @return a {@code TablePotential} with the cross-tabulated absolute frequencies
+     */
     public static TablePotential buildAbsoluteFreqCrossTab(ProbNet probNet, CaseDatabase caseDatabase, Node nodeX,
                                                      Node nodeY, Node root, int[][] cases) {
         int parentsConfigurations = 1;

@@ -119,14 +119,29 @@ public class MutualInformationMetric extends Metric {
 		return scoreEdit(edition, change);
 	}
 
+	/**
+	 * Returns the variables that are not the class variable.
+	 *
+	 * @return list of non-class variables
+	 */
 	protected List<Variable> getNonRootVariables(){
 		return utils.getNonRootVariables();
 	}
 
+	/**
+	 * Returns the nodes that are not the class variable node.
+	 *
+	 * @return list of non-class nodes
+	 */
 	protected List<Node> getNonRootNodes(){
 		return utils.getNonRootNodes();
 	}
 
+	/**
+	 * Returns the class variable node.
+	 *
+	 * @return the root (class) node
+	 */
 	protected Node getRootNode(){
 		return utils.getRootNode();
 	}

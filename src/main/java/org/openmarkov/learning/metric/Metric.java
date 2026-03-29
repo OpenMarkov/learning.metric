@@ -81,6 +81,12 @@ public abstract class Metric implements PNEditListener {
     }
     
     //Methods
+    /**
+     * Initializes the metric with the network and case database to use for scoring.
+     *
+     * @param probNet      the probabilistic network being learned
+     * @param caseDatabase the case database used for learning
+     */
     public void init(ProbNet probNet, CaseDatabase caseDatabase) {
         this.probNet = probNet;
         this.caseDatabase = caseDatabase;
@@ -92,13 +98,15 @@ public abstract class Metric implements PNEditListener {
      * Scores the node based on a table potential with the absolute
      * frequencies of the values of the child node given the parent nodes.
      *
-     * @param nodePotential
+     * @param nodePotential the table potential containing absolute frequencies
      * @return score for the node
      */
     public abstract double score(TablePotential nodePotential);
     
     /**
      * Scores the associated network.
+     *
+     * @return the cached total score of the network
      */
     public double getScore() {
         if (cache == null)
@@ -109,7 +117,7 @@ public abstract class Metric implements PNEditListener {
     /**
      * Scores the associated network given the edit.
      *
-     * @param edit
+     * @param edit the edit to score
      * @return the score of the edit
      */
     public double getScore(PNEdit edit) {
@@ -121,7 +129,7 @@ public abstract class Metric implements PNEditListener {
     /**
      * Scores the associated network given the edit.
      *
-     * @param edit
+     * @param edit the edit to score
      * @return the score of the edit
      */
     protected double score(PNEdit edit) {
@@ -246,7 +254,7 @@ public abstract class Metric implements PNEditListener {
      * Scores the given node with the new parent given.
      *
      * @param node           {@code Node}
-     * @param absFrequencies
+     * @param absFrequencies the table potential with absolute frequencies for this node
      * @param change         {@code boolean} indicates whether the edition is
      *                       definitive (UndoableEditHappend called this method) or not.
      * @return {@code double} score of the node with the given parent
@@ -293,7 +301,7 @@ public abstract class Metric implements PNEditListener {
     /**
      * Method to update the cache after doing an edition to the learnedNet.
      *
-     * @param edit
+     * @param edit the link edit that was applied
      */
     private void updateCache(BaseLinkEdit edit) {
         if (cache == null) {

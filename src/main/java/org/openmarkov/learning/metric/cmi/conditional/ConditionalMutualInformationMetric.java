@@ -20,13 +20,18 @@ import java.util.HashMap;
 import java.util.List;
 
 
+/**
+ * Metric that computes the conditional mutual information I(X; Y | Class)
+ * between two feature variables conditioned on the class variable.
+ */
 @MetricType(name = "ConditionalMutualInformation", classConditionedMetric = true)
 public class ConditionalMutualInformationMetric extends MutualInformationMetric {
 
     /**
-     * Computes the Conditional Mutual Information metric
-     * @param tablePotential
-     * @return
+     * Computes the Conditional Mutual Information metric.
+     *
+     * @param tablePotential the table potential containing frequency data for X, class, and Y
+     * @return the conditional mutual information value
      */
     @Override public double score(TablePotential tablePotential) {
 
