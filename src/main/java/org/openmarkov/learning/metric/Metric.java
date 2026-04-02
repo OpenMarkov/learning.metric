@@ -92,7 +92,7 @@ public abstract class Metric implements PNEditListener {
      * Scores the node based on a table potential with the absolute
      * frequencies of the values of the child node given the parent nodes.
      *
-     * @param nodePotential
+     * @param nodePotential the node potential
      * @return score for the node
      */
     public abstract double score(TablePotential nodePotential);
@@ -109,7 +109,7 @@ public abstract class Metric implements PNEditListener {
     /**
      * Scores the associated network given the edit.
      *
-     * @param edit
+     * @param edit the edit
      * @return the score of the edit
      */
     public double getScore(PNEdit edit) {
@@ -121,7 +121,7 @@ public abstract class Metric implements PNEditListener {
     /**
      * Scores the associated network given the edit.
      *
-     * @param edit
+     * @param edit the edit
      * @return the score of the edit
      */
     protected double score(PNEdit edit) {
@@ -246,7 +246,7 @@ public abstract class Metric implements PNEditListener {
      * Scores the given node with the new parent given.
      *
      * @param node           {@code Node}
-     * @param absFrequencies
+     * @param absFrequencies the abs frequencies
      * @param change         {@code boolean} indicates whether the edition is
      *                       definitive (UndoableEditHappend called this method) or not.
      * @return {@code double} score of the node with the given parent
@@ -293,7 +293,7 @@ public abstract class Metric implements PNEditListener {
     /**
      * Method to update the cache after doing an edition to the learnedNet.
      *
-     * @param edit
+     * @param edit the edit
      */
     private void updateCache(BaseLinkEdit edit) {
         if (cache == null) {

@@ -75,7 +75,7 @@ public class Accuracy extends Metric {
     /**
      * Return the score for an augmented NB model
      * @param v list of pairs of variables representing the current model
-     * @return
+     * @return the result
      */
     private double scoreAugmentedNet(Variable[] v){
         LinkedList<Variable[]> augmentedNet = new LinkedList<>();
@@ -144,8 +144,8 @@ public class Accuracy extends Metric {
 
     /**
      * Computes the accuracy of an augmented NB net
-     * @param variables
-     * @return
+     * @param variables the variables
+     * @return the result
      */
     public double computeAugmentedNetAccuracy(List<Variable[]> variables){
 
@@ -186,9 +186,9 @@ public class Accuracy extends Metric {
 
     /**
      * Returns the most probable class value given a case and an augmented NB model
-     * @param row
-     * @param van
-     * @return
+     * @param row the row
+     * @param van the van
+     * @return the result
      */
     public int predictClassValueAugmentedNB(int[] row, List<Variable[]> van, int it){
         double[] probs = getProbRootNode();

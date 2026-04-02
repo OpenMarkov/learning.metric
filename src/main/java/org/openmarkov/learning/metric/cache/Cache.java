@@ -97,8 +97,8 @@ public class Cache {
 
 	/**
 	 * Returns score for adding a link between tail and head
-	 * @param tail
-	 * @param head
+	 * @param tail the tail
+	 * @param head the head
 	 * @return the score for adding the link
 	 */
 	public double getAddScore(ProbNet learnedNet, Variable tail, Variable head) {
@@ -108,8 +108,8 @@ public class Cache {
 	/**
 	 * Returns score for removing a link between tail and head
 	 *
-	 * @param tail
-	 * @param head
+	 * @param tail the tail
+	 * @param head the head
 	 * @return the score for removing the link
 	 */
 	public double getRemoveScore(ProbNet learnedNet, Variable tail, Variable head) {

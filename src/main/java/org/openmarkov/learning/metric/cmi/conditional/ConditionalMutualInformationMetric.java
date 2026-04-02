@@ -25,8 +25,8 @@ public class ConditionalMutualInformationMetric extends MutualInformationMetric 
 
     /**
      * Computes the Conditional Mutual Information metric
-     * @param tablePotential
-     * @return
+     * @param tablePotential the table potential
+     * @return the result
      */
     @Override public double score(TablePotential tablePotential) {
 
