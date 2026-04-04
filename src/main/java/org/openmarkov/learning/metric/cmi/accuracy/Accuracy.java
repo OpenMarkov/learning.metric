@@ -22,10 +22,6 @@ import java.util.stream.IntStream;
 
 import static org.openmarkov.learning.metric.cmi.util.MetricUtils.*;
 
-/**
- * Metric that evaluates network quality using k-fold cross-validation accuracy.
- * Supports both standard Naive Bayes and augmented Naive Bayes models.
- */
 @MetricType(name = "Accuracy", classConditionedMetric = true)
 public class Accuracy extends Metric {
 
@@ -78,8 +74,8 @@ public class Accuracy extends Metric {
 
     /**
      * Return the score for an augmented NB model
-     * @param v pair of variables representing the link to evaluate
-     * @return the accuracy of the augmented NB model including this link
+     * @param v list of pairs of variables representing the current model
+     * @return the result
      */
     private double scoreAugmentedNet(Variable[] v){
         LinkedList<Variable[]> augmentedNet = new LinkedList<>();
@@ -148,8 +144,8 @@ public class Accuracy extends Metric {
 
     /**
      * Computes the accuracy of an augmented NB net
-     * @param variables list of variable pairs representing augmented NB arcs
-     * @return the accuracy value
+     * @param variables the variables
+     * @return the result
      */
     public double computeAugmentedNetAccuracy(List<Variable[]> variables){
 
@@ -189,12 +185,10 @@ public class Accuracy extends Metric {
     }
 
     /**
-     * Returns the most probable class value given a case and an augmented NB model.
-     *
-     * @param row the case (data row) to classify
-     * @param van list of variable pairs representing augmented arcs
-     * @param it  the cross-validation fold index
-     * @return the predicted class value index
+     * Returns the most probable class value given a case and an augmented NB model
+     * @param row the row
+     * @param van the van
+     * @return the result
      */
     public int predictClassValueAugmentedNB(int[] row, List<Variable[]> van, int it){
         double[] probs = getProbRootNode();
@@ -215,15 +209,6 @@ public class Accuracy extends Metric {
     }
 
 
-    /**
-     * Computes the conditional probability P(tail | head, class) for the given case and fold.
-     *
-     * @param tail the tail variable of the augmented arc
-     * @param head the head variable of the augmented arc
-     * @param row  the data row
-     * @param it   the cross-validation fold index
-     * @return the conditional probability estimate
-     */
     protected double getProb(Variable tail, Variable head, int[] row, int it){
         double[][][][] ct = _2ndLevelCrosstab.get(tail.getName()+"-"+head.getName());
         double count = 0;
@@ -304,14 +289,6 @@ public class Accuracy extends Metric {
 
 
 
-    /**
-     * Builds the three-dimensional probability distribution cross-tab for two feature nodes
-     * conditioned on the class variable, across all folds.
-     *
-     * @param n1 the first feature node
-     * @param n2 the second feature node
-     * @return a 4D array indexed by [fold][n1-state][n2-state][class-state]
-     */
     protected double[][][][] build2ndLevelProbDistribution(Node n1, Node n2){
         int rootStates = getRootNode().getVariable().getNumStates();
         int fstStates = n1.getVariable().getNumStates();
@@ -333,9 +310,6 @@ public class Accuracy extends Metric {
     }
 
 
-    /**
-     * Resets the score cache, forcing a full recalculation on next use.
-     */
     public void resetCache(){
         this.cache=null;
     }
