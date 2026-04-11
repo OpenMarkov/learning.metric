@@ -142,7 +142,9 @@ public class MetricUtils {
         List<Node> nodes = probNet.getNodes(variables);
         for (int i = 0; i < cases.length; i++) {
             iCPT = 0;
-            for (int j = 0; j < nodes.size(); ++j) {
+            // Iterate parents in reverse so the last parent gets the largest
+            // multiplier, matching TablePotential's offset convention.
+            for (int j = nodes.size() - 1; j >= 0; --j) {
                 iParent = indexesOfParents[j];
                 iCPT = iCPT * nodes.get(j).getVariable().getNumStates() + cases[i][iParent];
             }
@@ -198,7 +200,8 @@ public class MetricUtils {
         List<Node> nodes = probNet.getNodes(variables);
         for (int i = 0; i < cases.length; i++) {
             iCPT = 0;
-            for (int j = 0; j < nodes.size(); ++j) {
+            // Iterate parents in reverse to match TablePotential's offset convention.
+            for (int j = nodes.size() - 1; j >= 0; --j) {
                 iParent = indexesOfParents[j];
                 iCPT = iCPT * nodes.get(j).getVariable().getNumStates() + cases[i][iParent];
             }
