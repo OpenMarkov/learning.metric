@@ -18,6 +18,7 @@ public class Dataset {
     private int[][] cases;
     private int sampleSize;
     private int numOfSamples;
+    private final Random random;
 
 
     /**
@@ -27,11 +28,24 @@ public class Dataset {
      * @param sampleFraction the number of folds (k)
      */
     public Dataset(CaseDatabase cdb, int sampleFraction){
+        this(cdb, sampleFraction, 42L);
+    }
+
+    /**
+     * Constructs a Dataset by splitting the case database into k folds
+     * with a specified random seed for reproducibility.
+     *
+     * @param cdb            the case database to split
+     * @param sampleFraction the number of folds (k)
+     * @param seed           the random seed
+     */
+    public Dataset(CaseDatabase cdb, int sampleFraction, long seed){
         cases=cdb.getCases();
         numOfSamples = sampleFraction;
         training = new int[sampleFraction][][];
         test = new int[sampleFraction][][];
         sampleSize=cases.length/sampleFraction;
+        random = new Random(seed);
         initializeDatasets();
     }
 
@@ -40,7 +54,7 @@ public class Dataset {
 
         IntStream.range(0, numOfSamples).forEach(it ->{
 
-            int maxCase = new Random().nextInt(cases.length-sampleSize-1);
+            int maxCase = random.nextInt(cases.length-sampleSize-1);
             test[it]= Arrays.copyOfRange(cases, maxCase, maxCase+sampleSize);
             training[it] = new int[cases.length-sampleSize][];
 

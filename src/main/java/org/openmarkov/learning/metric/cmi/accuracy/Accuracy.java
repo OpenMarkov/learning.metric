@@ -40,7 +40,7 @@ public class Accuracy extends Metric {
 
     private Dataset dataset;
     private double alpha = 0;
-    public static int KFOLD = 10;
+    public static final int KFOLD = 10;
 
     protected String classVariable;
     protected MetricUtils utils;

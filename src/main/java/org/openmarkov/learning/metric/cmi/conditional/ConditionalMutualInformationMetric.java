@@ -128,8 +128,10 @@ public class ConditionalMutualInformationMetric extends MutualInformationMetric 
         // Compute the absolute frequencies
         int iCPT;
         int iParent, iNode = caseDatabase.getVariables().indexOf(nodeX.getVariable());
-        if (iNode == -1)
-            System.out.println("fdx");
+        if (iNode == -1) {
+            throw new IllegalArgumentException(
+                    "Variable " + nodeX.getVariable().getName() + " not found in case database");
+        }
         int[][] cases = caseDatabase.getCases();
         List<Node> nodes = probNet.getNodes(variables);
         for (int i = 0; i < cases.length; i++) {

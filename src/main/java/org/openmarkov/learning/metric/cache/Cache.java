@@ -91,6 +91,10 @@ public class Cache {
         if (edit.getClass() == RemoveLinkEdit.class) {
             return deltaScoreRem[orderedVariables.get(tail)][orderedVariables.get(head)];
         }
+        // InvertLinkEdit(tail→head) is approximated as Remove(tail→head) + Add(head→tail).
+        // This assumes score decomposability: the inversion score equals the sum of
+        // the individual remove and add scores. Valid for decomposable metrics (BIC, K2, etc.)
+        // but may not hold for non-decomposable metrics like Accuracy.
         return deltaScoreRem[orderedVariables.get(tail)][orderedVariables.get(head)]
                 + deltaScoreAdd[orderedVariables.get(head)][orderedVariables.get(tail)];
     } // get

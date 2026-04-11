@@ -61,7 +61,11 @@ public class MetricUtils {
      * @return the root (class) node
      */
     public Node getRootNode(){
-        return probNet.getNodes().stream().filter(n-> n.getName().equalsIgnoreCase(classVariable)).findFirst().get();
+        return probNet.getNodes().stream()
+                .filter(n -> n.getName().equalsIgnoreCase(classVariable))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "Class variable '" + classVariable + "' not found in network"));
     }
 
     /**
@@ -142,8 +146,11 @@ public class MetricUtils {
                 iParent = indexesOfParents[j];
                 iCPT = iCPT * nodes.get(j).getVariable().getNumStates() + cases[i][iParent];
             }
-            if (numValues * iCPT + cases[i][iNode] >= absoluteFreqs.length)
-                System.out.println("fdx");
+            if (numValues * iCPT + cases[i][iNode] >= absoluteFreqs.length) {
+                throw new IndexOutOfBoundsException(
+                        "Frequency index out of bounds: " + (numValues * iCPT + cases[i][iNode])
+                                + " >= " + absoluteFreqs.length + " for node " + node.getName());
+            }
 
             absoluteFreqs[numValues * iCPT + cases[i][iNode]]++;
         }
@@ -184,8 +191,10 @@ public class MetricUtils {
         // Compute the absolute frequencies
         int iCPT;
         int iParent, iNode = caseDatabase.getVariables().indexOf(nodeX.getVariable());
-        if (iNode == -1)
-            System.out.println("fdx");
+        if (iNode == -1) {
+            throw new IllegalArgumentException(
+                    "Variable " + nodeX.getVariable().getName() + " not found in case database");
+        }
         List<Node> nodes = probNet.getNodes(variables);
         for (int i = 0; i < cases.length; i++) {
             iCPT = 0;
