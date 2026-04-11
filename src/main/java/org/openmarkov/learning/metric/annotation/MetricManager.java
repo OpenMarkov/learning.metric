@@ -11,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import org.openmarkov.learning.metric.Metric;
 import org.openmarkov.plugin.PluginSearch;
 
+import java.lang.reflect.Constructor;
 import java.util.HashMap;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -74,6 +75,36 @@ public class MetricManager {
     public final Set<String> getClassConditionedMetrics() {
         return classConditionedMetrics.keySet();
     }
-    
+
+    /**
+     * Creates a metric instance using its no-arg constructor.
+     */
+    public Metric createInstance(String name) {
+        try {
+            return getMetricByName(name).getDeclaredConstructor().newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new RuntimeException("Cannot instantiate metric: " + name, e);
+        }
+    }
+
+    /**
+     * Creates a metric instance, preferring a constructor that accepts a {@code double}
+     * (alpha/Laplace correction). Falls back to the no-arg constructor if none exists.
+     */
+    public Metric createInstance(String name, double alpha) {
+        Class<? extends Metric> metricClass = getMetricByName(name);
+        try {
+            for (Constructor<?> constructor : metricClass.getConstructors()) {
+                Class<?>[] params = constructor.getParameterTypes();
+                if (params.length == 1 && params[0] == double.class) {
+                    return (Metric) constructor.newInstance(alpha);
+                }
+            }
+            return metricClass.getDeclaredConstructor().newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new RuntimeException("Cannot instantiate metric: " + name, e);
+        }
+    }
+
 }
 
