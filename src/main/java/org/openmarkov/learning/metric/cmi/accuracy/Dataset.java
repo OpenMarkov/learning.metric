@@ -1,6 +1,6 @@
 package org.openmarkov.learning.metric.cmi.accuracy;
 
-import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.model.database.CaseDatabase;
 
 import java.util.Arrays;
 import java.util.Random;
